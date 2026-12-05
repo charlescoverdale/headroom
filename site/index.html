@@ -6,88 +6,90 @@
 <title>UK fiscal headroom, marked to market</title>
 <meta name="description" content="A daily estimate of the UK Chancellor's fiscal headroom against the stability rule, updated for moves in gilt yields and Bank Rate expectations since the last OBR forecast.">
 <style>
-  /* GOV.UK Design System look (colours, type scale, spacing). No crown,
-     no GOV.UK wordmark: this is independent analysis, not a government site. */
+  /* Navy, restrained, modern. Independent analysis: no government branding. */
   :root {
-    --surface: #ffffff; --surface-2: #f3f2f1; --rule: #b1b4b6;
-    --text: #0b0c0c; --text-2: #505a5f; --grid: #e5e6e7;
-    --brand: #1d70b8; --line: #1d70b8; --pos: #1d70b8; --neg: #d4351c; --ref: #505a5f;
-    --band: rgba(11,12,12,0.07); --focus: #ffdd00;
+    --navy: #0f2a4a; --navy-2: #1c3d66; --accent: #2b6cb0;
+    --surface: #ffffff; --surface-2: #f5f7fa; --rule: #dde3ea;
+    --text: #0f1b2a; --text-2: #5a6878; --grid: #edf1f5;
+    --line: #1c4f8c; --pos: #2b6cb0; --neg: #c2413b; --ref: #7b8794;
+    --band: rgba(15,42,74,0.07); --focus: #f2c94c;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--surface); color: var(--text);
-    font: 19px/1.32 Arial, "Helvetica Neue", Helvetica, sans-serif;
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
     font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
   }
-  .masthead { background: var(--brand); color: #fff; }
-  .masthead .inner { max-width: 960px; margin: 0 auto; padding: 14px 30px; font-weight: 700; font-size: 20px; }
-  .masthead a { color: #fff; text-decoration: none; }
-  .masthead a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
-  .phase { max-width: 960px; margin: 0 auto; padding: 10px 30px; border-bottom: 1px solid var(--rule); font-size: 16px; }
-  .tag { display: inline-block; background: #bbd4ea; color: #0c2d4a; font-weight: 700; font-size: 16px; padding: 2px 8px 1px; margin-right: 10px; }
-  main { max-width: 960px; margin: 0 auto; padding: 30px 30px 60px; }
-  .eyebrow { font-size: 19px; color: var(--text-2); margin: 0 0 5px; }
-  h1 { font-size: 48px; line-height: 1.04; font-weight: 700; margin: 0 0 30px; }
-  .panel { background: var(--brand); color: #fff; padding: 25px 30px 30px; margin: 0 0 30px; }
-  .panel .label { font-size: 19px; font-weight: 700; margin: 0 0 10px; }
-  .hero { font-size: 80px; font-weight: 700; line-height: 1; margin: 0; }
-  .hero small { font-size: 36px; margin-left: 2px; }
-  .sub { margin: 15px 0 0; font-size: 19px; max-width: 640px; }
-  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 15px; margin: 0 0 10px; }
-  .tile { border-left: 5px solid var(--brand); background: var(--surface-2); padding: 12px 15px 15px; }
-  .tile .label { font-size: 16px; color: var(--text-2); }
-  .tile .value { font-size: 27px; font-weight: 700; margin-top: 4px; white-space: nowrap; }
-  .tile .note { font-size: 14px; color: var(--text-2); margin-top: 2px; }
-  h2 { font-size: 36px; line-height: 1.11; font-weight: 700; margin: 50px 0 10px; }
-  h3 { font-size: 24px; font-weight: 700; margin: 30px 0 10px; }
-  .caption { font-size: 19px; color: var(--text-2); margin: 0 0 15px; max-width: 720px; }
+  .masthead { background: var(--navy); color: #fff; }
+  .masthead .inner { max-width: 1000px; margin: 0 auto; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .masthead a { color: #fff; text-decoration: none; font-weight: 600; font-size: 17px; letter-spacing: .01em; }
+  .masthead .meta { font-size: 13px; color: #b8c6d8; }
+  .phase { background: var(--surface-2); border-bottom: 1px solid var(--rule); }
+  .phase .inner { max-width: 1000px; margin: 0 auto; padding: 9px 32px; font-size: 14px; color: var(--text-2); }
+  .tag { display: inline-block; border: 1px solid var(--navy-2); color: var(--navy-2); font-weight: 600; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 1px 7px; border-radius: 999px; margin-right: 10px; vertical-align: 1px; }
+  main { max-width: 1000px; margin: 0 auto; padding: 44px 32px 72px; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+  h1 { font-size: 40px; line-height: 1.1; font-weight: 650; letter-spacing: -0.015em; margin: 0 0 28px; color: var(--navy); }
+  .panel { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; padding: 30px 34px 32px; margin: 0 0 20px; border-radius: 10px; }
+  .panel .label { font-size: 15px; font-weight: 500; color: #c9d6e6; margin: 0 0 8px; }
+  .hero { font-size: 76px; font-weight: 650; line-height: 1; letter-spacing: -0.025em; margin: 0; }
+  .hero small { font-size: 32px; font-weight: 500; margin-left: 2px; color: #c9d6e6; }
+  .sub { margin: 16px 0 0; font-size: 16px; color: #dbe4ef; max-width: 620px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 0 0 8px; }
+  .tile { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px 15px; }
+  .tile .label { font-size: 13px; color: var(--text-2); }
+  .tile .value { font-size: 24px; font-weight: 650; color: var(--navy); margin-top: 4px; white-space: nowrap; letter-spacing: -0.01em; }
+  .tile .note { font-size: 12.5px; color: var(--text-2); margin-top: 2px; }
+  h2 { font-size: 26px; line-height: 1.2; font-weight: 650; letter-spacing: -0.01em; color: var(--navy); margin: 56px 0 6px; }
+  h3 { font-size: 19px; font-weight: 650; color: var(--navy); margin: 32px 0 8px; }
+  .caption { font-size: 15px; color: var(--text-2); margin: 0 0 16px; max-width: 720px; }
+  .card { border: 1px solid var(--rule); border-radius: 10px; padding: 20px 20px 14px; }
   .chart { position: relative; }
   .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .axis text, .annot { font-size: 14px; fill: var(--text-2); font-family: Arial, sans-serif; }
+  .axis text, .annot { font-size: 12.5px; fill: var(--text-2); }
   .tip {
     position: absolute; pointer-events: none; background: #fff; color: var(--text);
-    border: 2px solid var(--text); padding: 8px 10px; font-size: 16px;
-    white-space: nowrap; display: none; z-index: 2;
+    border: 1px solid var(--rule); border-radius: 8px; padding: 9px 12px; font-size: 14px;
+    box-shadow: 0 6px 20px rgba(15,42,74,.14); white-space: nowrap; display: none; z-index: 2;
   }
-  .tip b { font-weight: 700; }
-  .tip .muted { color: var(--text-2); }
-  .legend { display: flex; gap: 20px; font-size: 16px; margin: 0 0 10px; flex-wrap: wrap; }
-  .legend span::before { content: ""; display: inline-block; width: 18px; height: 0; vertical-align: middle; margin-right: 8px; border-top: 3px solid var(--line); }
+  .tip b { font-weight: 650; color: var(--navy); font-size: 16px; }
+  .tip .muted { color: var(--text-2); font-size: 13px; }
+  .legend { display: flex; gap: 20px; font-size: 13.5px; color: var(--text-2); margin: 0 0 12px; flex-wrap: wrap; }
+  .legend span::before { content: ""; display: inline-block; width: 18px; height: 0; vertical-align: middle; margin-right: 7px; border-top: 2.5px solid var(--line); }
   .legend .ref::before { border-top: 2px dashed var(--ref); }
-  .legend .band::before { height: 14px; border: 0; background: var(--band); }
-  table { border-collapse: collapse; width: 100%; font-size: 19px; }
-  th, td { text-align: right; padding: 10px 20px 10px 0; border-bottom: 1px solid var(--rule); }
+  .legend .band::before { height: 12px; border: 0; background: var(--band); border-radius: 2px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: right; padding: 9px 16px 9px 0; border-bottom: 1px solid var(--rule); }
   th:first-child, td:first-child { text-align: left; }
-  th { font-weight: 700; }
-  details { margin-top: 15px; font-size: 19px; }
-  summary { cursor: pointer; color: var(--brand); text-decoration: underline; text-underline-offset: .1em; }
-  summary::marker { color: var(--text); }
-  .scroll { max-height: 360px; overflow: auto; margin-top: 10px; border-left: 5px solid var(--rule); padding-left: 15px; }
+  th { font-weight: 600; font-size: 13px; color: var(--text-2); }
+  details { margin-top: 14px; font-size: 15px; }
+  summary { cursor: pointer; color: var(--accent); font-weight: 500; }
+  .scroll { max-height: 340px; overflow: auto; margin-top: 10px; }
   p, li { max-width: 720px; }
+  .method p, .method li { font-size: 16px; }
   ul { padding-left: 20px; } li { margin-bottom: 8px; }
-  a { color: var(--brand); text-underline-offset: .1em; }
-  a:hover { color: #003078; text-decoration-thickness: 3px; }
-  a:focus, summary:focus { outline: 3px solid transparent; background: var(--focus); color: var(--text); box-shadow: 0 -2px var(--focus), 0 4px var(--text); text-decoration: none; }
-  .inset { border-left: 10px solid var(--rule); padding: 15px; margin: 20px 0; max-width: 720px; }
-  footer { border-top: 1px solid var(--rule); background: var(--surface-2); }
-  footer .inner { max-width: 960px; margin: 0 auto; padding: 25px 30px 40px; font-size: 16px; color: var(--text-2); }
-  footer p { margin: 0 0 10px; }
+  a { color: var(--accent); text-underline-offset: .15em; }
+  a:hover { color: var(--navy); }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+  footer { background: var(--navy); color: #b8c6d8; }
+  footer .inner { max-width: 1000px; margin: 0 auto; padding: 28px 32px 40px; font-size: 14px; }
+  footer p { margin: 0 0 8px; max-width: none; }
+  footer a { color: #fff; }
   .err { color: var(--neg); }
   @media (max-width: 640px) {
-    body { font-size: 16px; } h1 { font-size: 32px; } h2 { font-size: 24px; }
-    .hero { font-size: 53px; } .hero small { font-size: 26px; }
-    main, .masthead .inner, .phase, footer .inner { padding-left: 15px; padding-right: 15px; }
-    .panel { padding: 20px 15px; } .tile .value { font-size: 21px; }
-    table, details, .caption, .sub { font-size: 16px; }
+    body { font-size: 16px; } h1 { font-size: 30px; } h2 { font-size: 22px; }
+    .hero { font-size: 54px; } .hero small { font-size: 24px; }
+    main, .masthead .inner, .phase .inner, footer .inner { padding-left: 18px; padding-right: 18px; }
+    main { padding-top: 30px; } .panel { padding: 22px 20px; } .tile .value { font-size: 21px; }
+    .card { padding: 14px 12px 10px; } .masthead .meta { display: none; }
   }
 </style>
 </head>
 <body>
-<header class="masthead"><div class="inner"><a href="./">Fiscal headroom tracker</a></div></header>
-<div class="phase"><span class="tag">Beta</span>Independent analysis. Not an official statistic, and not affiliated with HM Treasury or the OBR.</div>
+<header class="masthead"><div class="inner"><a href="./">Fiscal headroom tracker</a><span class="meta">UK public finances · updated each working day</span></div></header>
+<div class="phase"><div class="inner"><span class="tag">Beta</span>Independent analysis. Not an official statistic, and not affiliated with HM Treasury or the OBR.</div></div>
 <main>
-  <p class="eyebrow">UK public finances</p>
+  <p class="eyebrow">Stability rule</p>
   <h1>Fiscal headroom, marked to market</h1>
 
   <div class="panel">
@@ -105,7 +107,7 @@
     <span class="ref">OBR official figure</span>
     <span class="band">OBR interest-rate window</span>
   </div>
-  <div class="chart" id="line"><div class="tip" id="tip"></div></div>
+  <div class="card"><div class="chart" id="line"><div class="tip" id="tip"></div></div></div>
   <details>
     <summary>Show the data as a table</summary>
     <div class="scroll"><table id="tbl"><thead><tr><th>Date</th><th>Headroom</th><th>Gilts</th><th>Bank Rate</th></tr></thead><tbody></tbody></table></div>
@@ -113,7 +115,7 @@
 
   <h2>What has moved it</h2>
   <p class="caption" id="wf-cap">From the OBR's figure to today's, GBP billion.</p>
-  <div class="chart" id="wf"></div>
+  <div class="card"><div class="chart" id="wf"></div></div>
 
   <section class="method">
     <h2>Method</h2>
@@ -267,13 +269,14 @@
   function drawWaterfall() {
     const host = $("wf");
     host.innerHTML = "";
+    const narrow = host.clientWidth < 560;
     const steps = [
-      { k: "OBR official, " + E.vintage, v: E.official_headroom, total: true },
+      { k: narrow ? "OBR official" : "OBR official, " + E.vintage, v: E.official_headroom, total: true },
       { k: "Gilt yields", v: L.gilt_contrib },
-      { k: "Bank Rate expectations", v: L.short_contrib },
-      { k: "Market-implied, " + shortDate(L.date), v: L.headroom, total: true },
+      { k: narrow ? "Bank Rate" : "Bank Rate expectations", v: L.short_contrib },
+      { k: narrow ? "Market-implied" : "Market-implied, " + shortDate(L.date), v: L.headroom, total: true },
     ];
-    const W = Math.max(320, host.clientWidth), rowH = 40, labW = W < 560 ? 130 : 200, m = { t: 4, r: 70, b: 4, l: labW };
+    const W = Math.max(320, host.clientWidth), rowH = 40, labW = W < 560 ? 112 : 200, m = { t: 4, r: 70, b: 4, l: labW };
     const H = m.t + m.b + rowH * steps.length;
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Bridge from the official headroom to the market-implied figure" }, host);
     let run = 0; const bars = steps.map((s) => { let a, b; if (s.total) { a = 0; b = s.v; run = s.v; } else { a = run; b = run + s.v; run = b; } return { ...s, a, b }; });
@@ -281,11 +284,11 @@
     const x = (v) => m.l + ((v - min) / (max - min)) * (W - m.l - m.r);
     bars.forEach((b, i) => {
       const yy = m.t + i * rowH, bh = 22, top = yy + (rowH - bh) / 2;
-      el("text", { x: 0, y: top + bh / 2 + 4, style: "font-size:16px;fill:var(--text)" }, svg).textContent = b.k;
+      el("text", { x: 0, y: top + bh / 2 + 4, style: "font-size:14px;fill:var(--text)" }, svg).textContent = b.k;
       const x0 = x(Math.min(b.a, b.b)), x1 = x(Math.max(b.a, b.b));
-      const fill = b.total ? "var(--ref)" : (b.v >= 0 ? "var(--pos)" : "var(--neg)");
-      el("rect", { x: x0, y: top, width: Math.max(2, x1 - x0), height: bh, fill, opacity: b.total ? 0.45 : 1 }, svg);
-      el("text", { x: x1 + 6, y: top + bh / 2 + 4, style: "font-size:16px;fill:var(--text);font-weight:700" }, svg)
+      const fill = b.total ? "#aab7c7" : (b.v >= 0 ? "var(--pos)" : "var(--neg)");
+      el("rect", { x: x0, y: top, width: Math.max(2, x1 - x0), height: bh, fill, opacity: 1, rx: 3 }, svg);
+      el("text", { x: x1 + 6, y: top + bh / 2 + 4, style: "font-size:14px;fill:var(--text);font-weight:650" }, svg)
         .textContent = b.total ? b.v.toFixed(1) : (b.v >= 0 ? "+" : "−") + Math.abs(b.v).toFixed(1);
       if (i < bars.length - 1) {
         const xn = x(b.b);
