@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UK fiscal headroom, marked to market</title>
-<meta name="description" content="A daily estimate of the UK Chancellor's fiscal headroom against the stability rule, updated for moves in gilt yields and Bank Rate expectations since the last OBR forecast.">
+<meta name="description" content="A daily, rates-implied estimate of the UK Chancellor's fiscal headroom against the stability rule: the OBR's official figure, updated for moves in gilt yields and Bank Rate expectations.">
+<meta property="og:title" content="UK fiscal headroom, marked to market">
+<meta property="og:description" content="The OBR's headroom figure, repriced each working day for moves in gilt yields and Bank Rate expectations.">
+<meta property="og:image" content="https://charlescoverdale.github.io/headroom/og.png">
+<meta property="og:url" content="https://charlescoverdale.github.io/headroom/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://charlescoverdale.github.io/headroom/og.png">
+<link rel="alternate" type="application/rss+xml" title="UK fiscal headroom tracker" href="feed.xml">
 <style>
   /* Navy, restrained, modern. Independent analysis: no government branding. */
   :root {
@@ -12,7 +20,8 @@
     --surface: #ffffff; --surface-2: #f5f7fa; --rule: #dde3ea;
     --text: #0f1b2a; --text-2: #5a6878; --grid: #edf1f5;
     --line: #1c4f8c; --pos: #2b6cb0; --neg: #c2413b; --ref: #7b8794;
-    --band: rgba(15,42,74,0.07); --focus: #f2c94c;
+    --band: rgba(15,42,74,0.07); --fan1: rgba(43,108,176,0.14); --fan2: rgba(43,108,176,0.26);
+    --s2: #d97a2b; --focus: #f2c94c; --warn-bg: #fff6e0; --warn: #8a5a00;
   }
   * { box-sizing: border-box; }
   body {
@@ -23,24 +32,30 @@
   .masthead { background: var(--navy); color: #fff; }
   .masthead .inner { max-width: 1000px; margin: 0 auto; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .masthead a { color: #fff; text-decoration: none; font-weight: 600; font-size: 17px; letter-spacing: .01em; }
-  .masthead .meta { font-size: 13px; color: #b8c6d8; }
+  .masthead nav { display: flex; gap: 18px; font-size: 14px; }
+  .masthead nav a { font-weight: 500; color: #c9d6e6; font-size: 14px; }
+  .masthead nav a:hover { color: #fff; }
   .phase { background: var(--surface-2); border-bottom: 1px solid var(--rule); }
   .phase .inner { max-width: 1000px; margin: 0 auto; padding: 9px 32px; font-size: 14px; color: var(--text-2); }
+  .stale { background: var(--warn-bg); color: var(--warn); border-bottom: 1px solid #f0d9a0; display: none; }
+  .stale .inner { max-width: 1000px; margin: 0 auto; padding: 9px 32px; font-size: 14px; font-weight: 500; }
   .tag { display: inline-block; border: 1px solid var(--navy-2); color: var(--navy-2); font-weight: 600; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 1px 7px; border-radius: 999px; margin-right: 10px; vertical-align: 1px; }
   main { max-width: 1000px; margin: 0 auto; padding: 44px 32px 72px; }
   .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
   h1 { font-size: 40px; line-height: 1.1; font-weight: 650; letter-spacing: -0.015em; margin: 0 0 28px; color: var(--navy); }
-  .panel { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; padding: 30px 34px 32px; margin: 0 0 20px; border-radius: 10px; }
+  .panel { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; padding: 30px 34px 28px; margin: 0 0 20px; border-radius: 10px; }
   .panel .label { font-size: 15px; font-weight: 500; color: #c9d6e6; margin: 0 0 8px; }
   .hero { font-size: 76px; font-weight: 650; line-height: 1; letter-spacing: -0.025em; margin: 0; }
   .hero small { font-size: 32px; font-weight: 500; margin-left: 2px; color: #c9d6e6; }
-  .sub { margin: 16px 0 0; font-size: 16px; color: #dbe4ef; max-width: 620px; }
+  .hero .pm { font-size: 22px; font-weight: 500; color: #c9d6e6; margin-left: 14px; letter-spacing: 0; }
+  .sub { margin: 16px 0 0; font-size: 16px; color: #dbe4ef; max-width: 680px; }
+  .asof { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.15); font-size: 13.5px; color: #b8c6d8; }
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 0 0 8px; }
   .tile { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px 15px; }
   .tile .label { font-size: 13px; color: var(--text-2); }
   .tile .value { font-size: 24px; font-weight: 650; color: var(--navy); margin-top: 4px; white-space: nowrap; letter-spacing: -0.01em; }
   .tile .note { font-size: 12.5px; color: var(--text-2); margin-top: 2px; }
-  h2 { font-size: 26px; line-height: 1.2; font-weight: 650; letter-spacing: -0.01em; color: var(--navy); margin: 56px 0 6px; }
+  h2 { font-size: 26px; line-height: 1.2; font-weight: 650; letter-spacing: -0.01em; color: var(--navy); margin: 60px 0 6px; scroll-margin-top: 16px; }
   h3 { font-size: 19px; font-weight: 650; color: var(--navy); margin: 32px 0 8px; }
   .caption { font-size: 15px; color: var(--text-2); margin: 0 0 16px; max-width: 720px; }
   .card { border: 1px solid var(--rule); border-radius: 10px; padding: 20px 20px 14px; }
@@ -58,10 +73,19 @@
   .legend span::before { content: ""; display: inline-block; width: 18px; height: 0; vertical-align: middle; margin-right: 7px; border-top: 2.5px solid var(--line); }
   .legend .ref::before { border-top: 2px dashed var(--ref); }
   .legend .band::before { height: 12px; border: 0; background: var(--band); border-radius: 2px; }
+  .legend .f50::before { height: 12px; border: 0; background: var(--fan2); border-radius: 2px; }
+  .legend .f90::before { height: 12px; border: 0; background: var(--fan1); border-radius: 2px; }
+  .legend .dot::before { width: 10px; height: 10px; border: 0; border-radius: 50%; background: var(--line); }
+  .legend .dot2::before { width: 10px; height: 10px; border: 0; border-radius: 50%; background: var(--s2); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .mini h4 { margin: 0 0 2px; font-size: 14.5px; font-weight: 650; color: var(--navy); }
+  .mini .v { font-size: 13px; color: var(--text-2); margin: 0 0 6px; }
   table { border-collapse: collapse; width: 100%; font-size: 15px; }
   th, td { text-align: right; padding: 9px 16px 9px 0; border-bottom: 1px solid var(--rule); }
   th:first-child, td:first-child { text-align: left; }
   th { font-weight: 600; font-size: 13px; color: var(--text-2); }
+  td.l, th.l { text-align: left; }
   details { margin-top: 14px; font-size: 15px; }
   summary { cursor: pointer; color: var(--accent); font-weight: 500; }
   .scroll { max-height: 340px; overflow: auto; margin-top: 10px; }
@@ -70,79 +94,194 @@
   ul { padding-left: 20px; } li { margin-bottom: 8px; }
   a { color: var(--accent); text-underline-offset: .15em; }
   a:hover { color: var(--navy); }
-  a:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+  a:focus-visible, summary:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+  code { font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+  pre { font: 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--surface-2); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; overflow: auto; max-width: 720px; }
+  /* Scenario calculator */
+  .calc { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: start; }
+  .ctl { margin: 0 0 18px; }
+  .ctl label { display: flex; justify-content: space-between; font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .ctl label output { font-weight: 650; color: var(--navy); }
+  .ctl .hint { font-size: 12.5px; color: var(--text-2); }
+  input[type=range] { width: 100%; accent-color: var(--navy-2); }
+  .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  button.p { font: inherit; font-size: 13.5px; background: var(--surface); color: var(--navy-2); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  button.p:hover { border-color: var(--navy-2); }
+  .out { background: var(--surface-2); border-radius: 10px; padding: 20px 22px; }
+  .out .label { font-size: 13.5px; color: var(--text-2); }
+  .out .big { font-size: 44px; font-weight: 650; color: var(--navy); letter-spacing: -0.02em; line-height: 1.1; margin: 4px 0 10px; }
+  .out .big.neg { color: var(--neg); }
+  .out table { font-size: 14px; } .out td, .out th { padding: 6px 0; }
+  .win { border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; }
+  .win h4 { margin: 0; font-size: 16px; color: var(--navy); }
+  .win .when { font-size: 13.5px; color: var(--text-2); margin: 2px 0 10px; }
+  .win .row { display: flex; justify-content: space-between; font-size: 14.5px; padding: 5px 0; border-top: 1px solid var(--grid); }
+  .win .row b { color: var(--navy); }
+  .win .note { font-size: 12.5px; color: var(--text-2); margin-top: 8px; }
+  .stat { font-size: 15px; color: var(--text-2); margin: 10px 0 0; }
+  .stat b { color: var(--navy); }
   footer { background: var(--navy); color: #b8c6d8; }
   footer .inner { max-width: 1000px; margin: 0 auto; padding: 28px 32px 40px; font-size: 14px; }
   footer p { margin: 0 0 8px; max-width: none; }
   footer a { color: #fff; }
   .err { color: var(--neg); }
+  @media (max-width: 760px) {
+    .grid2, .grid3, .calc { grid-template-columns: 1fr; }
+    .masthead nav { display: none; }
+  }
   @media (max-width: 640px) {
     body { font-size: 16px; } h1 { font-size: 30px; } h2 { font-size: 22px; }
-    .hero { font-size: 54px; } .hero small { font-size: 24px; }
-    main, .masthead .inner, .phase .inner, footer .inner { padding-left: 18px; padding-right: 18px; }
+    .hero { font-size: 54px; } .hero small { font-size: 24px; } .hero .pm { display: block; margin: 8px 0 0; font-size: 18px; }
+    main, .masthead .inner, .phase .inner, .stale .inner, footer .inner { padding-left: 18px; padding-right: 18px; }
     main { padding-top: 30px; } .panel { padding: 22px 20px; } .tile .value { font-size: 21px; }
-    .card { padding: 14px 12px 10px; } .masthead .meta { display: none; }
+    .card { padding: 14px 12px 10px; } .out .big { font-size: 36px; }
   }
 </style>
 </head>
 <body>
-<header class="masthead"><div class="inner"><a href="./">Fiscal headroom tracker</a><span class="meta">UK public finances · updated each working day</span></div></header>
+<header class="masthead"><div class="inner"><a href="./">Fiscal headroom tracker</a>
+  <nav><a href="#scenario">Scenarios</a><a href="#ahead">Next forecast</a><a href="#record">Track record</a><a href="#method">Method</a><a href="#data">Data</a></nav></div></header>
 <div class="phase"><div class="inner"><span class="tag">Beta</span>Independent analysis. Not an official statistic, and not affiliated with HM Treasury or the OBR.</div></div>
+<div class="stale" id="stale"><div class="inner" id="stale-msg"></div></div>
 <main>
-  <p class="eyebrow">Stability rule</p>
+  <p class="eyebrow">Stability rule · <span class="ty"></span></p>
   <h1>Fiscal headroom, marked to market</h1>
 
   <div class="panel">
-    <p class="label">Market-implied headroom against the stability rule</p>
+    <p class="label">Rates-implied headroom against the stability rule</p>
     <p class="hero" id="hero">…</p>
     <p class="sub" id="sub">Loading…</p>
+    <p class="asof" id="asof"></p>
   </div>
 
   <div class="tiles" id="tiles"></div>
 
   <h2>Headroom since the OBR's forecast</h2>
-  <p class="caption">Market-implied margin against the stability rule in <span class="ty"></span>, GBP billion, each working day.</p>
+  <p class="caption">Rates-implied margin against the stability rule in <span class="ty"></span>, GBP billion, each working day.</p>
   <div class="legend">
-    <span>Market-implied headroom</span>
+    <span>Rates-implied headroom</span>
     <span class="ref">OBR official figure</span>
     <span class="band">OBR interest-rate window</span>
   </div>
   <div class="card"><div class="chart" id="line"><div class="tip" id="tip"></div></div></div>
   <details>
     <summary>Show the data as a table</summary>
-    <div class="scroll"><table id="tbl"><thead><tr><th>Date</th><th>Headroom</th><th>Gilts</th><th>Bank Rate</th></tr></thead><tbody></tbody></table></div>
+    <div class="scroll"><table id="tbl"><thead><tr><th>Date</th><th>Headroom</th><th>Gilts</th><th>Bank Rate</th><th>10-year gilt</th></tr></thead><tbody></tbody></table></div>
   </details>
 
   <h2>What has moved it</h2>
-  <p class="caption" id="wf-cap">From the OBR's figure to today's, GBP billion.</p>
+  <p class="caption">From the OBR's figure to today's, GBP billion. Blue adds headroom, red removes it.</p>
   <div class="card"><div class="chart" id="wf"></div></div>
 
-  <section class="method">
+  <h3>Market context</h3>
+  <p class="caption">The rates behind the estimate, per cent. Each chart has its own scale.</p>
+  <div class="grid3">
+    <div class="card mini"><h4>10-year gilt yield</h4><p class="v" id="v10"></p><div class="chart" id="c10"></div></div>
+    <div class="card mini"><h4>30-year gilt yield</h4><p class="v" id="v30"></p><div class="chart" id="c30"></div></div>
+    <div class="card mini"><h4>Bank Rate priced for <span class="ty"></span></h4><p class="v" id="vbr"></p><div class="chart" id="cbr"></div></div>
+  </div>
+
+  <h2 id="scenario">Scenarios</h2>
+  <p class="caption">Shift rates from today's levels and see the headroom. Uses the OBR's <span class="vin"></span> ready reckoner for <span class="ty"></span>, which is linear: treat large moves as approximate.</p>
+  <div class="card"><div class="calc">
+    <div>
+      <div class="ctl"><label for="sg">Gilt yields <output id="sg-o"></output></label>
+        <input type="range" id="sg" min="-150" max="150" step="5" value="0">
+        <div class="hint">All maturities, from today's curve</div></div>
+      <div class="ctl"><label for="ss">Bank Rate expectations <output id="ss-o"></output></label>
+        <input type="range" id="ss" min="-150" max="150" step="5" value="0">
+        <div class="hint">Market-implied path through <span class="ty"></span></div></div>
+      <div class="ctl"><label for="si">RPI inflation in the OBR forecast <output id="si-o"></output></label>
+        <input type="range" id="si" min="-2" max="2" step="0.1" value="0">
+        <div class="hint">The OBR's own forecast, not market pricing: raises index-linked gilt costs</div></div>
+      <div class="presets">
+        <button class="p" data-g="50" data-s="0" data-i="0">Gilts +50bp</button>
+        <button class="p" data-g="100" data-s="100" data-i="0">Rates +100bp</button>
+        <button class="p" data-g="0" data-s="0" data-i="1">RPI +1pp</button>
+        <button class="p" id="p-peak">Back to the October peak</button>
+        <button class="p" data-g="0" data-s="0" data-i="0">Reset</button>
+      </div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="label">Headroom in this scenario</div>
+      <div class="big" id="sc-big"></div>
+      <table><tbody id="sc-tbl"></tbody></table>
+    </div>
+  </div></div>
+
+  <h2 id="ahead">The next forecast</h2>
+  <p class="caption">The OBR locks in market rates over a short window before each forecast. If rates move as much as they have since 2023, this is where rates-implied headroom could be by the next windows. Rate moves only: the OBR will also revise growth, inflation and receipts.</p>
+  <div class="grid2" id="wins"></div>
+  <h3>Range to the spring window</h3>
+  <div class="legend"><span>Central</span><span class="f50">Middle 50% of outcomes</span><span class="f90">Middle 90%</span><span class="ref">OBR official figure</span></div>
+  <div class="card"><div class="chart" id="fan"><div class="tip" id="tip-fan"></div></div></div>
+
+  <h2 id="record">Track record</h2>
+  <p class="caption">The method applied to every fiscal event since November 2023: the move in rates between the OBR's consecutive interest-rate windows, priced with the earlier ready reckoner, against the OBR's own attribution of the change in debt interest. One dot per event and forecast year.</p>
+  <div class="legend"><span class="dot">Gilt rates</span><span class="dot2">Bank Rate</span><span class="ref">Perfect match</span></div>
+  <div class="card"><div class="chart" id="sc"><div class="tip" id="tip-sc"></div></div></div>
+  <p class="stat" id="bt-stat"></p>
+  <details>
+    <summary>Show the backtest by event</summary>
+    <div class="scroll"><table id="bt"><thead><tr><th>Event</th><th>Year</th><th>Gilt move</th><th>Bank Rate move</th><th>This method</th><th>OBR</th></tr></thead><tbody></tbody></table></div>
+  </details>
+
+  <h3>Official headroom at each fiscal event</h3>
+  <p class="caption">The OBR's margin against the current-budget rule in 2029-30, GBP billion, with today's rates-implied figure.</p>
+  <div class="card"><div class="chart" id="hist"></div></div>
+
+  <section class="method" id="method">
     <h2>Method</h2>
     <p>The OBR's official headroom is conditioned on market interest rates in a short window before each forecast. Since then, gilt yields and expectations for Bank Rate have moved every day. This page reprices debt interest in the target year for those moves and adjusts the headroom one for one, because debt interest is current spending.</p>
     <ul>
       <li><b>Gilts.</b> The change in the average forward-implied yield on 5, 10 and 30-year gilts issued in each forecast year up to the target year, from the Bank of England's fitted nominal forward curve, multiplied by the OBR's ready-reckoner cost of a 1 percentage point rise in gilt rates (GBP <span id="kg"></span>bn in <span class="ty"></span>).</li>
-      <li><b>Bank Rate.</b> The change in the average OIS forward rate over the target year, from the Bank of England's fitted OIS curve, multiplied by the ready-reckoner cost of a 1 percentage point rise in short rates (GBP <span id="ks"></span>bn).</li>
+      <li><b>Bank Rate.</b> The change in the average OIS forward rate over the target year, from the Bank of England's fitted OIS curve, multiplied by the ready-reckoner cost of a 1 percentage point rise in short rates (GBP <span id="ks"></span>bn). This covers the floating-rate cost of reserves created by quantitative easing as well as Treasury bills.</li>
       <li><b>Reference.</b> Both are measured against their average over the OBR's own fiscal-forecast window: <span id="win"></span>.</li>
+      <li><b>Error range.</b> The ± figure under the headline applies the backtest's average error, as a share of the OBR's rate effects (<span id="relerr"></span>), to today's adjustment, with a floor of GBP 0.5bn. It covers how well market moves translate into the OBR's numbers, not forecast uncertainty in general.</li>
+      <li><b>Range to the next forecast.</b> Every past change in rates-implied headroom over the same number of working days since January 2023, with the average change removed, added to today's figure.</li>
     </ul>
-    <h3>Does it work?</h3>
-    <p class="caption">Backtest: the same method applied to the move between the OBR's <span id="bt-from"></span> and <span id="bt-to"></span> windows, using the <span id="bt-from2"></span> ready reckoner, against the OBR's own attribution of the change in debt interest in <span class="ty"></span>.</p>
-    <table id="bt"><thead><tr><th></th><th>Rate move</th><th>This method</th><th>OBR</th></tr></thead><tbody></tbody></table>
-    <p class="caption" id="bt-src" style="margin-top:8px"></p>
-
+    <h3>Inflation is tested and left out of the headline</h3>
+    <p>Index-linked gilts make debt interest sensitive to RPI (GBP <span id="ki"></span>bn per point in <span class="ty"></span>). But the OBR uses its own inflation forecast, not market pricing. Applying the change in market-implied RPI to past events matches the OBR's inflation effects poorly (correlation <span id="infl-corr"></span>), so inflation is a scenario lever rather than part of the daily estimate.</p>
     <h3>What this is not</h3>
     <ul>
       <li>It is not an OBR forecast. The official figure only changes at fiscal events.</li>
-      <li>It covers interest rates only. Inflation (which raises the cost of index-linked gilts), borrowing outturns, growth and tax receipts are held at the OBR's forecast.</li>
+      <li>It covers interest rates only. Inflation, borrowing outturns, growth and tax receipts are held at the OBR's forecast, and these often move headroom by more than rates do.</li>
       <li>The ready reckoner is linear and assumes a shift that lasts the whole forecast, so large or short-lived moves are approximations.</li>
+      <li>The weights on 5, 10 and 30-year gilts are equal. The DMO's actual issuance mix differs; the backtest suggests this matters little for the total.</li>
     </ul>
   </section>
 
+  <section class="method" id="data">
+    <h2>Data and reuse</h2>
+    <p>Everything on this page is built from public data and published under a stable path. The JSON and CSV update with the page.</p>
+    <table>
+      <thead><tr><th class="l">File</th><th class="l">Contents</th></tr></thead>
+      <tbody>
+        <tr><td class="l"><a href="data/headroom.json">data/headroom.json</a></td><td class="l">Everything on this page: latest figures, daily series, risk, backtest</td></tr>
+        <tr><td class="l"><a href="data/headroom.csv">data/headroom.csv</a></td><td class="l">Daily series: headroom, gilt and Bank Rate contributions, rate measures, 10 and 30-year yields</td></tr>
+        <tr><td class="l"><a href="data/backtest.csv">data/backtest.csv</a></td><td class="l">Backtest by event and forecast year</td></tr>
+        <tr><td class="l"><code>data/archive/YYYY-MM-DD.json</code></td><td class="l">The headline figures as published each day, never revised</td></tr>
+        <tr><td class="l"><a href="feed.xml">feed.xml</a></td><td class="l">RSS: one item a day, flagged when headroom crosses zero or the OBR figure</td></tr>
+      </tbody>
+    </table>
+    <pre id="snippet"># R
+d &lt;- jsonlite::fromJSON("https://charlescoverdale.github.io/headroom/data/headroom.json")
+d$latest$headroom</pre>
+    <h3>Revisions policy</h3>
+    <p>The daily figure is not revised once published: the archive keeps each day's numbers. At each OBR forecast the official figure, ready reckoner, target year and reference window are replaced, and the series restarts from the new forecast. A change to the method gets a new version number and an entry below.</p>
+    <h3>Changelog</h3>
+    <ul>
+      <li><b>1.1, December 2026.</b> Backtest extended to seven fiscal events. Corrected the March 2026 reference window to the fiscal-forecast window (ten working days to 30 January). Added an error range, cost per basis point, scenarios, the range to the next forecast, market context, the RSS feed and the daily archive.</li>
+      <li><b>1.0, December 2026.</b> First release.</li>
+    </ul>
+    <h3>Cite</h3>
+    <p id="cite"></p>
+  </section>
 </main>
   <footer><div class="inner"><p>
-    Data: <a href="https://obr.uk/efo/">OBR Economic and fiscal outlook</a> and debt interest ready reckoner; <a href="https://www.bankofengland.co.uk/statistics/yield-curves">Bank of England yield curves</a>.
+    Data: <a href="https://obr.uk/efo/">OBR Economic and fiscal outlook</a>, debt interest ready reckoners and chapter tables; <a href="https://www.bankofengland.co.uk/statistics/yield-curves">Bank of England yield curves</a>.
     Built with the R packages <a href="https://cran.r-project.org/package=obr">obr</a> and <a href="https://cran.r-project.org/package=boe">boe</a>.
-    <a href="data/headroom.csv">Download the data (CSV)</a>.
+    <a href="feed.xml">RSS</a>.
     <span id="gen"></span></p>
     <p>Independent analysis by Charles Coverdale. Code and method on <a href="https://github.com/charlescoverdale/headroom">GitHub</a>.</p>
   </div></footer>
@@ -151,112 +290,94 @@
 (async function () {
   const NS = "http://www.w3.org/2000/svg";
   const $ = (id) => document.getElementById(id);
-  const bn = (v, dp = 1) => "GBP " + v.toFixed(dp) + "bn";
+  const bn = (v, dp = 1) => (v < 0 ? "−" : "") + "GBP " + Math.abs(v).toFixed(dp) + "bn";
   const sbn = (v, dp = 1) => (v >= 0 ? "+" : "−") + "GBP " + Math.abs(v).toFixed(dp) + "bn";
+  const sn = (v, dp = 1) => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(dp);
   const sbp = (v) => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(0) + "bp";
+  const pct = (v, dp = 2) => v.toFixed(dp) + "%";
   const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   const MON = MONTHS.map((m) => m.slice(0, 3));
   const d8 = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
   const longDate = (s) => { const d = d8(s); return d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear(); };
   const shortDate = (s) => { const d = d8(s); return d.getUTCDate() + " " + MON[d.getUTCMonth()]; };
   const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const words = (n) => ({ 5: "five", 10: "ten" }[n] || n);
 
   let D;
   try { D = await (await fetch("data/headroom.json", { cache: "no-cache" })).json(); }
   catch (e) { $("sub").innerHTML = '<span class="err">Could not load data.</span>'; return; }
 
-  const L = D.latest, E = D.event, S = D.series;
+  const L = D.latest, E = D.event, S = D.series, K = D.reckoner, B = D.backtest;
   document.querySelectorAll(".ty").forEach((n) => (n.textContent = E.target_year));
+  document.querySelectorAll(".vin").forEach((n) => (n.textContent = E.vintage));
+
+  // ---- Freshness ------------------------------------------------------------
+  const bdaysSince = (s) => { let n = 0; const d = d8(s), now = new Date();
+    const t = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+    for (let x = new Date(d.getTime() + 864e5); x <= t; x = new Date(x.getTime() + 864e5)) { const w = x.getUTCDay(); if (w && w < 6) n++; }
+    return n; };
+  const lag = bdaysSince(L.date);
+  if (lag > 3) {
+    $("stale").style.display = "block";
+    $("stale-msg").textContent = "Data may be out of date: the latest market data are from " + longDate(L.date) +
+      ", " + lag + " working days ago. The Bank of England normally publishes curves the next working day.";
+  }
 
   // ---- Headline -----------------------------------------------------------
-  $("hero").innerHTML = "GBP " + L.headroom.toFixed(1) + "<small>bn</small>";
-  $("sub").textContent =
-    "Target year " + E.target_year + ", at market prices on " + longDate(L.date) +
-    ". The OBR's official figure at the " +
-    E.vintage + " forecast was " + bn(E.official_headroom) + ".";
+  $("hero").innerHTML = "GBP " + L.headroom.toFixed(1) + "<small>bn</small><span class=\"pm\">± " + L.band.toFixed(1) + "bn</span>";
+  $("sub").textContent = "Moves only with gilt yields and Bank Rate expectations. Everything else is held at the OBR's " +
+    E.vintage + " forecast, which put headroom at " + bn(E.official_headroom) + ".";
+  $("asof").textContent = "Market data as at close " + longDate(L.date) +
+    " (Bank of England fitted curves, published the next working day). Built " + longDate(D.generated.slice(0, 10)) +
+    ". Method version " + D.method_version + ".";
 
   const tiles = [
-    ["Change since the OBR forecast", sbn(L.change_since), "rates since the " + longDate(E.window_end) + " window"],
+    ["Change since the OBR forecast", sbn(L.change_since), "rates since the " + shortDate(E.window_end) + " window"],
     ["Change on the day", sbn(L.change_1d), "vs previous working day"],
-    ["From gilt yields", sbn(L.gilt_contrib), "gilt measure " + sbp(L.d_gilt_bp)],
-    ["From Bank Rate expectations", sbn(L.short_contrib), "OIS measure " + sbp(L.d_short_bp)],
+    ["Cost of 1bp on all rates", "GBP " + (L.per_bp_both * 1000).toFixed(0) + "m", "gilts " + (L.per_bp_gilt * 1000).toFixed(0) + "m, Bank Rate " + (L.per_bp_short * 1000).toFixed(0) + "m"],
     ["Rise that would erase it", "+" + L.wipeout_bp.toFixed(0) + "bp", "on gilts and Bank Rate together"],
+    ["Gilts alone: gone at", "10-year " + pct(L.wipeout_y10, 1), "from " + pct(L.y10) + " today, +" + L.wipeout_gilt_bp.toFixed(0) + "bp"],
   ];
   $("tiles").innerHTML = tiles.map(([l, v, n]) =>
     `<div class="tile"><div class="label">${l}</div><div class="value">${v}</div><div class="note">${n}</div></div>`).join("");
 
-  // ---- Line chart ---------------------------------------------------------
-  function drawLine() {
-    const host = $("line");
+  // ---- Shared helpers -------------------------------------------------------
+  function frame(host, H, label, m) {
     host.querySelectorAll("svg").forEach((s) => s.remove());
-    const W = Math.max(320, host.clientWidth), H = W < 560 ? 260 : 320;
-    const m = { t: 12, r: 16, b: 28, l: 44 };
-    const iw = W - m.l - m.r, ih = H - m.t - m.b;
-    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Line chart of market-implied headroom since September 2026" });
+    const W = Math.max(260, host.clientWidth);
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": label });
     host.prepend(svg);
-
-    const t0 = d8(S[0].date).getTime(), t1 = d8(S[S.length - 1].date).getTime();
-    const vals = S.map((d) => d.headroom).concat([E.official_headroom]);
-    let lo = Math.floor(Math.min(...vals) - 1), hi = Math.ceil(Math.max(...vals) + 1);
-    lo = Math.min(lo, 0 + Math.floor(Math.min(...vals) - 1));
-    const x = (s) => m.l + ((d8(s).getTime() - t0) / (t1 - t0)) * iw;
-    const y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * ih;
-
-    // grid + y axis
+    return { svg, W, H, iw: W - m.l - m.r, ih: H - m.t - m.b };
+  }
+  function yAxis(svg, m, W, y, lo, hi, step, fmt) {
     const ax = el("g", { class: "axis" }, svg);
-    const step = (hi - lo) > 8 ? 2 : 1;
-    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
+    for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) {
       el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: "var(--grid)", "stroke-width": 1 }, ax);
-      el("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end" }, ax).textContent = v;
+      el("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end" }, ax).textContent = fmt ? fmt(v) : v;
     }
-    // x ticks: first of each month
-    const seen = new Set();
-    S.forEach((d) => {
-      const k = d.date.slice(0, 7);
-      if (!seen.has(k)) { seen.add(k);
-        const t = el("text", { x: x(d.date), y: H - 8, "text-anchor": "start" }, ax);
-        t.textContent = MON[d8(d.date).getUTCMonth()] + (d.date.slice(5, 7) === "01" || seen.size === 1 ? " " + d.date.slice(0, 4) : "");
-      }
+    return ax;
+  }
+  function monthTicks(ax, rows, x, H, every = 1) {
+    const firsts = []; const got = new Set();
+    rows.forEach((d) => { const k = d.date.slice(0, 7); if (!got.has(k)) { got.add(k); firsts.push(d.date); } });
+    firsts.forEach((dt, i) => { if (i % every) return;
+      el("text", { x: x(dt), y: H - 8, "text-anchor": "start" }, ax).textContent = MON[d8(dt).getUTCMonth()] + (i === 0 || dt.slice(5, 7) === "01" ? " " + dt.slice(0, 4) : "");
     });
-
-    // OBR window band
-    const inWin = S.filter((d) => d.date <= E.window_end).slice(-E.window_days);
-    if (inWin.length) {
-      const xa = x(inWin[0].date) - 3, xb = x(inWin[inWin.length - 1].date) + 3;
-      el("rect", { x: xa, y: m.t, width: xb - xa, height: ih, fill: "var(--band)" }, svg);
-    }
-    // Budget day marker
-    if (E.publication >= S[0].date && E.publication <= S[S.length - 1].date) {
-      const xp = x(E.publication);
-      el("line", { x1: xp, x2: xp, y1: m.t, y2: m.t + ih, stroke: "var(--ref)", "stroke-width": 1, "stroke-dasharray": "2 3" }, svg);
-      el("text", { x: xp + 5, y: m.t + 12, class: "annot" }, svg).textContent = "Budget, " + shortDate(E.publication);
-    }
-    // Official reference line
-    el("line", { x1: m.l, x2: W - m.r, y1: y(E.official_headroom), y2: y(E.official_headroom), stroke: "var(--ref)", "stroke-width": 1.5, "stroke-dasharray": "5 4" }, svg);
-
-    // Series line
-    const p = S.map((d, i) => (i ? "L" : "M") + x(d.date).toFixed(1) + "," + y(d.headroom).toFixed(1)).join("");
-    el("path", { d: p, fill: "none", stroke: "var(--line)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
-    // End marker + direct label
-    const last = S[S.length - 1];
-    el("circle", { cx: x(last.date), cy: y(last.headroom), r: 4, fill: "var(--line)", stroke: "var(--surface)", "stroke-width": 2 }, svg);
-
-    // Hover layer
+  }
+  function niceStep(span) { return span > 16 ? 4 : span > 8 ? 2 : span > 3 ? 1 : span > 1.2 ? 0.5 : 0.25; }
+  function hover(svg, m, iw, ih, W, H, rows, x, y, tip, html) {
     const cross = el("line", { y1: m.t, y2: m.t + ih, stroke: "var(--text-2)", "stroke-width": 1, opacity: 0 }, svg);
     const dot = el("circle", { r: 4, fill: "var(--line)", stroke: "var(--surface)", "stroke-width": 2, opacity: 0 }, svg);
     const hit = el("rect", { x: m.l, y: m.t, width: iw, height: ih, fill: "transparent" }, svg);
-    const tip = $("tip");
     const move = (ev) => {
       const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) * (W / r.width);
       let best = 0, bd = Infinity;
-      S.forEach((d, i) => { const dd = Math.abs(x(d.date) - sx); if (dd < bd) { bd = dd; best = i; } });
-      const d = S[best], cx = x(d.date), cy = y(d.headroom);
+      rows.forEach((d, i) => { const dd = Math.abs(x(d.date) - sx); if (dd < bd) { bd = dd; best = i; } });
+      const d = rows[best], cx = x(d.date), cy = y(d);
       cross.setAttribute("x1", cx); cross.setAttribute("x2", cx); cross.setAttribute("opacity", 0.5);
       dot.setAttribute("cx", cx); dot.setAttribute("cy", cy); dot.setAttribute("opacity", 1);
-      tip.innerHTML = `<div class="muted">${longDate(d.date)}</div><b>${bn(d.headroom)}</b><div class="muted">Gilts ${sbn(d.gilt)} · Bank Rate ${sbn(d.short)}</div>`;
-      tip.style.display = "block";
-      const px = cx * (r.width / W), py = cy * (r.height / H);
-      const tw = tip.offsetWidth;
+      tip.innerHTML = html(d); tip.style.display = "block";
+      const px = cx * (r.width / W), py = cy * (r.height / H), tw = tip.offsetWidth;
       tip.style.left = Math.min(Math.max(px - tw / 2, 0), r.width - tw) + "px";
       tip.style.top = Math.max(py - tip.offsetHeight - 14, 0) + "px";
     };
@@ -265,20 +386,46 @@
     hit.addEventListener("mouseleave", () => { tip.style.display = "none"; cross.setAttribute("opacity", 0); dot.setAttribute("opacity", 0); });
   }
 
+  // ---- Line chart ---------------------------------------------------------
+  function drawLine() {
+    const host = $("line"), m = { t: 12, r: 16, b: 28, l: 44 };
+    const { svg, W, H, iw, ih } = frame(host, host.clientWidth < 560 ? 260 : 320, "Line chart of rates-implied headroom since September 2026", m);
+    const t0 = d8(S[0].date).getTime(), t1 = d8(S[S.length - 1].date).getTime();
+    const vals = S.map((d) => d.headroom).concat([E.official_headroom]);
+    const lo = Math.floor(Math.min(...vals) - 1), hi = Math.ceil(Math.max(...vals) + 1);
+    const x = (s) => m.l + ((d8(s).getTime() - t0) / (t1 - t0)) * iw;
+    const y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * ih;
+    const ax = yAxis(svg, m, W, y, lo, hi, (hi - lo) > 8 ? 2 : 1);
+    monthTicks(ax, S, x, H);
+    const inWin = S.filter((d) => d.date <= E.window_end).slice(-E.window_days);
+    if (inWin.length) { const xa = x(inWin[0].date) - 3, xb = x(inWin[inWin.length - 1].date) + 3;
+      el("rect", { x: xa, y: m.t, width: xb - xa, height: ih, fill: "var(--band)" }, svg); }
+    if (E.publication >= S[0].date && E.publication <= S[S.length - 1].date) {
+      const xp = x(E.publication);
+      el("line", { x1: xp, x2: xp, y1: m.t, y2: m.t + ih, stroke: "var(--ref)", "stroke-width": 1, "stroke-dasharray": "2 3" }, svg);
+      el("text", { x: xp + 5, y: m.t + 12, class: "annot" }, svg).textContent = "Budget, " + shortDate(E.publication);
+    }
+    el("line", { x1: m.l, x2: W - m.r, y1: y(E.official_headroom), y2: y(E.official_headroom), stroke: "var(--ref)", "stroke-width": 1.5, "stroke-dasharray": "5 4" }, svg);
+    el("path", { d: S.map((d, i) => (i ? "L" : "M") + x(d.date).toFixed(1) + "," + y(d.headroom).toFixed(1)).join(""), fill: "none", stroke: "var(--line)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    const last = S[S.length - 1];
+    el("circle", { cx: x(last.date), cy: y(last.headroom), r: 4, fill: "var(--line)", stroke: "var(--surface)", "stroke-width": 2 }, svg);
+    hover(svg, m, iw, ih, W, H, S, x, (d) => y(d.headroom), $("tip"), (d) =>
+      `<div class="muted">${longDate(d.date)}</div><b>${bn(d.headroom)}</b><div class="muted">Gilts ${sbn(d.gilt)} · Bank Rate ${sbn(d.short)}</div>`);
+  }
+
   // ---- Waterfall ----------------------------------------------------------
   function drawWaterfall() {
-    const host = $("wf");
-    host.innerHTML = "";
+    const host = $("wf"); host.innerHTML = "";
     const narrow = host.clientWidth < 560;
     const steps = [
       { k: narrow ? "OBR official" : "OBR official, " + E.vintage, v: E.official_headroom, total: true },
       { k: "Gilt yields", v: L.gilt_contrib },
       { k: narrow ? "Bank Rate" : "Bank Rate expectations", v: L.short_contrib },
-      { k: narrow ? "Market-implied" : "Market-implied, " + shortDate(L.date), v: L.headroom, total: true },
+      { k: narrow ? "Rates-implied" : "Rates-implied, " + shortDate(L.date), v: L.headroom, total: true },
     ];
     const W = Math.max(320, host.clientWidth), rowH = 40, labW = W < 560 ? 112 : 200, m = { t: 4, r: 70, b: 4, l: labW };
     const H = m.t + m.b + rowH * steps.length;
-    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Bridge from the official headroom to the market-implied figure" }, host);
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Bridge from the official headroom to the rates-implied figure" }, host);
     let run = 0; const bars = steps.map((s) => { let a, b; if (s.total) { a = 0; b = s.v; run = s.v; } else { a = run; b = run + s.v; run = b; } return { ...s, a, b }; });
     const max = Math.max(...bars.map((b) => Math.max(b.a, b.b))) * 1.05, min = Math.min(0, ...bars.map((b) => Math.min(b.a, b.b)));
     const x = (v) => m.l + ((v - min) / (max - min)) * (W - m.l - m.r);
@@ -287,36 +434,167 @@
       el("text", { x: 0, y: top + bh / 2 + 4, style: "font-size:14px;fill:var(--text)" }, svg).textContent = b.k;
       const x0 = x(Math.min(b.a, b.b)), x1 = x(Math.max(b.a, b.b));
       const fill = b.total ? "#aab7c7" : (b.v >= 0 ? "var(--pos)" : "var(--neg)");
-      el("rect", { x: x0, y: top, width: Math.max(2, x1 - x0), height: bh, fill, opacity: 1, rx: 3 }, svg);
+      el("rect", { x: x0, y: top, width: Math.max(2, x1 - x0), height: bh, fill, rx: 3 }, svg);
       el("text", { x: x1 + 6, y: top + bh / 2 + 4, style: "font-size:14px;fill:var(--text);font-weight:650" }, svg)
-        .textContent = b.total ? b.v.toFixed(1) : (b.v >= 0 ? "+" : "−") + Math.abs(b.v).toFixed(1);
-      if (i < bars.length - 1) {
-        const xn = x(b.b);
-        el("line", { x1: xn, x2: xn, y1: top + bh, y2: top + rowH, stroke: "var(--text-2)", "stroke-width": 1, "stroke-dasharray": "2 2" }, svg);
-      }
+        .textContent = b.total ? b.v.toFixed(1) : sn(b.v);
+      if (i < bars.length - 1) { const xn = x(b.b);
+        el("line", { x1: xn, x2: xn, y1: top + bh, y2: top + rowH, stroke: "var(--text-2)", "stroke-width": 1, "stroke-dasharray": "2 2" }, svg); }
     });
-    $("wf-cap").textContent = "From the OBR's figure to today's, GBP billion. Blue adds headroom, red removes it.";
   }
 
-  // ---- Table, method, backtest -------------------------------------------
-  $("tbl").querySelector("tbody").innerHTML = S.slice().reverse().map((d) =>
-    `<tr><td>${longDate(d.date)}</td><td>${d.headroom.toFixed(1)}</td><td>${sbn(d.gilt).replace("GBP ", "").replace("bn", "")}</td><td>${sbn(d.short).replace("GBP ", "").replace("bn", "")}</td></tr>`).join("");
-  $("kg").textContent = D.reckoner.gilt.toFixed(1);
-  $("ks").textContent = D.reckoner.short.toFixed(1);
-  $("win").textContent = (E.window_days === 5 ? "five" : E.window_days === 10 ? "ten" : E.window_days) +
-    " working days to " + longDate(E.window_end) + " for the " + E.vintage + " forecast";
-  const B = D.backtest;
-  $("bt-from").textContent = B.from; $("bt-to").textContent = B.to; $("bt-from2").textContent = B.from;
-  $("bt").querySelector("tbody").innerHTML = [
-    ["Gilt rates", sbp(B.d_gilt_bp), sbn(B.ours_gilt), sbn(B.obr_gilt)],
-    ["Bank Rate", sbp(B.d_short_bp), sbn(B.ours_short), sbn(B.obr_short)],
-    ["<b>Total</b>", "", "<b>" + sbn(B.ours_total) + "</b>", "<b>" + sbn(B.obr_total) + "</b>"],
-  ].map((r) => "<tr>" + r.map((c) => "<td>" + c + "</td>").join("") + "</tr>").join("");
-  $("bt-src").textContent = "Change in " + B.year + " debt interest. OBR figures: " + B.source + ".";
-  $("gen").textContent = " Last built " + D.generated.slice(0, 10) + ".";
+  // ---- Market context small multiples -------------------------------------
+  function drawMini(id, key, label) {
+    const host = $(id), m = { t: 8, r: 8, b: 24, l: 38 };
+    const rows = S.filter((d) => d[key] != null);
+    const { svg, W, H, iw, ih } = frame(host, 150, label, m);
+    const t0 = d8(rows[0].date).getTime(), t1 = d8(rows[rows.length - 1].date).getTime();
+    const vs = rows.map((d) => d[key]); let lo = Math.min(...vs), hi = Math.max(...vs);
+    const pad = Math.max(0.05, (hi - lo) * 0.15); lo -= pad; hi += pad;
+    const step = [0.05, 0.1, 0.2, 0.25, 0.5, 1].find((c) => (hi - lo) / c <= 5) || 1;
+    const x = (s) => m.l + ((d8(s).getTime() - t0) / (t1 - t0)) * iw;
+    const y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * ih;
+    const ax = yAxis(svg, m, W, y, lo, hi, step, (v) => v.toFixed(step < 0.1 || step === 0.25 ? 2 : 1));
+    monthTicks(ax, rows, x, H, 2);
+    el("path", { d: rows.map((d, i) => (i ? "L" : "M") + x(d.date).toFixed(1) + "," + y(d[key]).toFixed(1)).join(""), fill: "none", stroke: "var(--line)", "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+  }
+  $("v10").textContent = pct(L.y10) + " on " + shortDate(L.date);
+  $("v30").textContent = pct(L.y30) + " on " + shortDate(L.date);
+  $("vbr").textContent = pct(L.short_level) + " on " + shortDate(L.date) + " (OIS forward)";
 
-  drawLine(); drawWaterfall();
-  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { drawLine(); drawWaterfall(); }, 120); });
+  // ---- Scenario calculator --------------------------------------------------
+  const sg = $("sg"), ss = $("ss"), si = $("si");
+  function scen() {
+    const g = +sg.value, s = +ss.value, i = +si.value;
+    $("sg-o").textContent = sbp(g); $("ss-o").textContent = sbp(s); $("si-o").textContent = sn(i) + "pp";
+    const cg = -g / 100 * K.gilt, cs = -s / 100 * K.short, ci = -i * K.inflation;
+    const h = L.headroom + cg + cs + ci;
+    const big = $("sc-big"); big.textContent = bn(h); big.classList.toggle("neg", h < 0);
+    $("sc-tbl").innerHTML = [
+      ["Rates-implied today", bn(L.headroom)], ["Gilt yields", sbn(cg)], ["Bank Rate", sbn(cs)], ["RPI inflation", sbn(ci)],
+      ["Against the OBR figure", sbn(h - E.official_headroom)],
+    ].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("");
+  }
+  [sg, ss, si].forEach((n) => n.addEventListener("input", scen));
+  // "Back to the October peak": the rate moves that would return headroom to its series low.
+  const trough = S.reduce((a, d) => (d.headroom < a.headroom ? d : a), S[0]);
+  const lastS = S[S.length - 1];
+  $("p-peak").title = "Rates as on " + longDate(trough.date) + ", when headroom was lowest";
+  $("p-peak").dataset.g = Math.round(((lastS.gilt - trough.gilt) / K.gilt * 100) / 5) * 5;
+  $("p-peak").dataset.s = Math.round(((lastS.short - trough.short) / K.short * 100) / 5) * 5;
+  $("p-peak").dataset.i = 0;
+  $("p-peak").textContent = "Rates as on " + shortDate(trough.date);
+  document.querySelectorAll("button.p").forEach((b) => b.addEventListener("click", () => {
+    sg.value = b.dataset.g; ss.value = b.dataset.s; si.value = b.dataset.i; scen(); }));
+  scen();
+
+  // ---- Next windows and fan --------------------------------------------------
+  $("wins").innerHTML = D.risk.map((r) => `<div class="win"><h4>${r.label}</h4>
+    <div class="when">Window assumed to close ${longDate(r.window_end)} · ${r.business_days} working days away</div>
+    <div class="row"><span>Central</span><b>${bn(r.quantiles.p50)}</b></div>
+    <div class="row"><span>90% range</span><b>${r.quantiles.p05.toFixed(1)} to ${r.quantiles.p95.toFixed(1)}</b></div>
+    <div class="row"><span>Chance below the OBR's ${E.official_headroom.toFixed(1)}bn</span><b>${Math.round(r.p_below_official * 100)}%</b></div>
+    <div class="row"><span>Chance below zero</span><b>${r.p_below_zero < 0.01 ? "under 1%" : Math.round(r.p_below_zero * 100) + "%"}</b></div>
+    <div class="note">${r.note} The date is an assumption.</div></div>`).join("");
+
+  function drawFan() {
+    const host = $("fan"), m = { t: 12, r: 16, b: 28, l: 44 };
+    const { svg, W, H, iw, ih } = frame(host, host.clientWidth < 560 ? 240 : 290, "Fan chart of rates-implied headroom to the spring window", m);
+    const hist = S.slice(-30);
+    const F = [{ date: L.date, p05: L.headroom, p25: L.headroom, p50: L.headroom, p75: L.headroom, p95: L.headroom }].concat(D.fan);
+    const all = hist.map((d) => d.headroom).concat(F.flatMap((f) => [f.p05, f.p95]), [E.official_headroom]);
+    const lo = Math.floor(Math.min(...all) - 1), hi = Math.ceil(Math.max(...all) + 1);
+    const t0 = d8(hist[0].date).getTime(), t1 = d8(F[F.length - 1].date).getTime();
+    const x = (s) => m.l + ((d8(s).getTime() - t0) / (t1 - t0)) * iw;
+    const y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * ih;
+    const ax = yAxis(svg, m, W, y, lo, hi, niceStep(hi - lo));
+    monthTicks(ax, hist.concat(F), x, H);
+    const area = (a, b) => F.map((f, i) => (i ? "L" : "M") + x(f.date).toFixed(1) + "," + y(f[a]).toFixed(1)).join("") +
+      F.slice().reverse().map((f) => "L" + x(f.date).toFixed(1) + "," + y(f[b]).toFixed(1)).join("") + "Z";
+    el("path", { d: area("p95", "p05"), fill: "var(--fan1)" }, svg);
+    el("path", { d: area("p75", "p25"), fill: "var(--fan2)" }, svg);
+    el("line", { x1: m.l, x2: W - m.r, y1: y(E.official_headroom), y2: y(E.official_headroom), stroke: "var(--ref)", "stroke-width": 1.5, "stroke-dasharray": "5 4" }, svg);
+    el("path", { d: hist.map((d, i) => (i ? "L" : "M") + x(d.date).toFixed(1) + "," + y(d.headroom).toFixed(1)).join(""), fill: "none", stroke: "var(--line)", "stroke-width": 2 }, svg);
+    el("path", { d: F.map((f, i) => (i ? "L" : "M") + x(f.date).toFixed(1) + "," + y(f.p50).toFixed(1)).join(""), fill: "none", stroke: "var(--line)", "stroke-width": 1.5, "stroke-dasharray": "4 3" }, svg);
+    const xe = x(F[F.length - 1].date);
+    el("text", { x: xe - 4, y: m.t + 12, "text-anchor": "end", class: "annot" }, svg).textContent = "Spring window";
+    hover(svg, m, iw, ih, W, H, F.slice(1), x, (f) => y(f.p50), $("tip-fan"), (f) =>
+      `<div class="muted">${longDate(f.date)}</div><b>${bn(f.p50)}</b><div class="muted">50%: ${f.p25.toFixed(1)} to ${f.p75.toFixed(1)} · 90%: ${f.p05.toFixed(1)} to ${f.p95.toFixed(1)}</div>`);
+  }
+
+  // ---- Backtest scatter ----------------------------------------------------
+  const P = B.points;
+  function drawScatter() {
+    const host = $("sc"), m = { t: 12, r: 16, b: 40, l: 48 };
+    const { svg, W, H, iw, ih } = frame(host, host.clientWidth < 560 ? 300 : 360, "Scatter of predicted against OBR debt interest effects", m);
+    const vs = P.flatMap((p) => [p.pred_gilt, p.pred_short, p.obr_gilt, p.obr_short]);
+    const lo = Math.floor(Math.min(...vs) - 1), hi = Math.ceil(Math.max(...vs) + 1);
+    const x = (v) => m.l + ((v - lo) / (hi - lo)) * iw;
+    const y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * ih;
+    const ax = yAxis(svg, m, W, y, lo, hi, 4);
+    for (let v = Math.ceil(lo / 4) * 4; v <= hi; v += 4) el("text", { x: x(v), y: H - 22, "text-anchor": "middle" }, ax).textContent = v;
+    el("text", { x: m.l + iw / 2, y: H - 4, "text-anchor": "middle" }, ax).textContent = "This method, GBP bn";
+    el("text", { x: m.l + 6, y: m.t + 12, class: "annot" }, svg).textContent = "OBR, GBP bn";
+    el("line", { x1: x(lo), y1: y(lo), x2: x(hi), y2: y(hi), stroke: "var(--ref)", "stroke-width": 1.5, "stroke-dasharray": "5 4" }, svg);
+    const tip = $("tip-sc");
+    const pts = P.flatMap((p) => [
+      { p, k: "Gilt rates", px: p.pred_gilt, py: p.obr_gilt, c: "var(--line)", mv: p.d_gilt_bp },
+      { p, k: "Bank Rate", px: p.pred_short, py: p.obr_short, c: "var(--s2)", mv: p.d_short_bp }]);
+    pts.forEach((q) => {
+      const c = el("circle", { cx: x(q.px), cy: y(q.py), r: 5, fill: q.c, stroke: "var(--surface)", "stroke-width": 2, opacity: 0.9 }, svg);
+      const hit = el("circle", { cx: x(q.px), cy: y(q.py), r: 11, fill: "transparent" }, svg);
+      const show = () => {
+        const r = svg.getBoundingClientRect();
+        tip.innerHTML = `<div class="muted">${q.p.from} → ${q.p.to}, ${q.p.year}</div><b>${q.k} ${sbp(q.mv)}</b><div class="muted">This method ${sbn(q.px)} · OBR ${sbn(q.py)}</div>`;
+        tip.style.display = "block";
+        const px = x(q.px) * (r.width / W), py = y(q.py) * (r.height / H), tw = tip.offsetWidth;
+        tip.style.left = Math.min(Math.max(px - tw / 2, 0), r.width - tw) + "px";
+        tip.style.top = Math.max(py - tip.offsetHeight - 12, 0) + "px";
+        c.setAttribute("r", 7);
+      };
+      hit.addEventListener("mouseenter", show);
+      hit.addEventListener("touchstart", show, { passive: true });
+      hit.addEventListener("mouseleave", () => { tip.style.display = "none"; c.setAttribute("r", 5); });
+    });
+  }
+  const st = B.stats;
+  $("bt-stat").innerHTML = `${st.events} fiscal events, ${st.points} event-years. Gilts and Bank Rate combined: correlation <b>${st.rates.corr.toFixed(2)}</b>, average error <b>GBP ${st.rates.mae.toFixed(1)}bn</b>. Gilts alone ${st.gilt.corr.toFixed(2)}, Bank Rate alone ${st.short.corr.toFixed(2)}.`;
+  $("bt").querySelector("tbody").innerHTML = P.map((p) =>
+    `<tr><td>${p.from} → ${p.to}</td><td>${p.year}</td><td>${sbp(p.d_gilt_bp)}</td><td>${sbp(p.d_short_bp)}</td><td>${sn(p.pred_gilt + p.pred_short)}</td><td>${sn(p.obr_gilt + p.obr_short)}</td></tr>`).join("");
+
+  // ---- History bars ----------------------------------------------------------
+  function drawHist() {
+    const host = $("hist"); host.innerHTML = "";
+    const rows = D.history.map((h) => ({ k: h.vintage, v: h.headroom, c: "#aab7c7" }))
+      .concat([{ k: "Rates-implied, " + shortDate(L.date), v: L.headroom, c: "var(--line)" }]);
+    const W = Math.max(320, host.clientWidth), rowH = 34, labW = W < 560 ? 150 : 210, m = { t: 4, r: 60, b: 4, l: labW };
+    const H = m.t + m.b + rowH * rows.length;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Official headroom at each fiscal event" }, host);
+    const max = Math.max(...rows.map((r) => r.v)) * 1.05;
+    const x = (v) => m.l + (v / max) * (W - m.l - m.r);
+    rows.forEach((r, i) => {
+      const top = m.t + i * rowH + 7, bh = 20;
+      el("text", { x: 0, y: top + 15, style: "font-size:14px;fill:var(--text)" }, svg).textContent = r.k;
+      el("rect", { x: m.l, y: top, width: Math.max(2, x(r.v) - m.l), height: bh, fill: r.c, rx: 3 }, svg);
+      el("text", { x: x(r.v) + 6, y: top + 15, style: "font-size:14px;fill:var(--text);font-weight:650" }, svg).textContent = r.v.toFixed(1);
+    });
+  }
+
+  // ---- Table, method ---------------------------------------------------------
+  $("tbl").querySelector("tbody").innerHTML = S.slice().reverse().map((d) =>
+    `<tr><td>${longDate(d.date)}</td><td>${d.headroom.toFixed(1)}</td><td>${sn(d.gilt)}</td><td>${sn(d.short)}</td><td>${d.y10 != null ? d.y10.toFixed(2) : ""}</td></tr>`).join("");
+  $("kg").textContent = K.gilt.toFixed(1);
+  $("ks").textContent = K.short.toFixed(1);
+  $("ki").textContent = K.inflation.toFixed(1);
+  $("relerr").textContent = Math.round(st.rates.rel_err * 100) + "%";
+  $("infl-corr").textContent = st.inflation.corr.toFixed(2) + ", against " + st.rates.corr.toFixed(2) + " for rates";
+  $("win").textContent = words(E.window_days) + " working days to " + longDate(E.window_end) + " for the " + E.vintage + " forecast";
+  $("gen").textContent = " Last built " + longDate(D.generated.slice(0, 10)) + ".";
+  $("cite").textContent = "Coverdale, C. (" + D.generated.slice(0, 4) + "). UK fiscal headroom tracker, method version " +
+    D.method_version + ". https://charlescoverdale.github.io/headroom/ (accessed " + longDate(new Date().toISOString().slice(0, 10)) + ").";
+
+  const drawAll = () => { drawLine(); drawWaterfall(); drawMini("c10", "y10", "10-year gilt yield"); drawMini("c30", "y30", "30-year gilt yield"); drawMini("cbr", "bank_rate", "Market-implied Bank Rate"); drawFan(); drawScatter(); drawHist(); };
+  drawAll();
+  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawAll, 120); });
 })();
 </script>
 </body>

@@ -12,50 +12,13 @@
 suppressPackageStartupMessages({
   library(boe)
   library(obr)
-  library(readxl)
 })
 
 `%||%` <- function(a, b) if (is.null(a)) b else a
 
 # ---- OBR debt interest ready reckoner --------------------------------------
-
-reckoner_url <- function(vintage) {
-  slug <- tolower(gsub(" ", "-", vintage))
-  sprintf(paste0("https://obr.uk/download/%s-economic-and-fiscal-outlook-",
-                 "detailed-forecast-tables-debt-interest-ready-reckoner/"), slug)
-}
-
-fetch_reckoner <- function(vintage, cache_dir = "data-raw") {
-  dir.create(cache_dir, showWarnings = FALSE, recursive = TRUE)
-  path <- file.path(cache_dir, sprintf("reckoner_%s.xlsx",
-                                       gsub("[^a-z0-9]+", "_", tolower(vintage))))
-  if (!file.exists(path)) {
-    httr2::request(reckoner_url(vintage)) |>
-      httr2::req_user_agent("obr R package (https://github.com/charlescoverdale/obr)") |>
-      httr2::req_perform(path = path)
-  }
-  parse_reckoner(path)
-}
-
-# Returns a data frame: shock, period, gbp_bn
-parse_reckoner <- function(path) {
-  raw <- as.data.frame(suppressMessages(
-    read_excel(path, sheet = "5.1", col_names = FALSE)))
-  lab_col <- 2L
-  hdr <- which(apply(raw, 1, function(r) any(grepl("^[0-9]{4}-[0-9]{2}$", r))))[1]
-  yr_cols <- which(grepl("^[0-9]{4}-[0-9]{2}$", unlist(raw[hdr, ])))
-  shocks <- c(gilt = "increase in gilt rates", short = "increase in short rates",
-              inflation = "increase in inflation")
-  out <- do.call(rbind, lapply(names(shocks), function(s) {
-    r <- which(grepl(shocks[[s]], raw[[lab_col]], fixed = TRUE))[1]
-    if (is.na(r)) stop("Ready reckoner row not found: ", shocks[[s]])
-    data.frame(shock = s, period = unlist(raw[hdr, yr_cols]),
-               gbp_bn = as.numeric(unlist(raw[r, yr_cols])),
-               stringsAsFactors = FALSE)
-  }))
-  rownames(out) <- NULL
-  out
-}
+# Reckoners are parsed by data-raw/obr_inputs.R into data-raw/reckoners.csv.
+# rr: data frame with columns shock, period, gbp_bn.
 
 reckoner_value <- function(rr, shock, period) {
   v <- rr$gbp_bn[rr$shock == shock & rr$period == period]

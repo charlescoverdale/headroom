@@ -1,5 +1,6 @@
 {
-  "generated": "2026-12-05T17:09:55Z",
+  "generated": "2026-12-05T20:01:49Z",
+  "method_version": "1.1",
   "event": {
     "vintage": "October 2026",
     "publication": "2026-10-28",
@@ -7,7 +8,6 @@
     "target_year": "2029-30",
     "window_end": "2026-09-15",
     "window_days": 5,
-    "official": 14.526715,
     "official_headroom": 14.526715,
     "reference": {
       "gilt": 5.616966,
@@ -22,438 +22,1137 @@
   "latest": {
     "date": "2026-12-03",
     "headroom": 16.556163,
+    "band": 0.585161,
     "change_1d": -0.120415,
     "change_since": 2.029448,
     "gilt_contrib": 1.769104,
     "short_contrib": 0.260344,
     "d_gilt_bp": -20.418911,
     "d_short_bp": -4.214939,
+    "per_bp_gilt": 0.08664,
+    "per_bp_short": 0.061767,
+    "per_bp_both": 0.148407,
     "wipeout_bp": 111.558856,
+    "wipeout_gilt_bp": 191.090472,
+    "y10": 5.235042,
+    "y30": 5.715211,
+    "wipeout_y10": 7.145947,
     "gilt_level": 5.412776,
     "short_level": 4.636192
   },
+  "risk": [
+    {
+      "label": "Spring 2027 forecast",
+      "window_end": "2027-01-29",
+      "note": "Interim forecast. Recent spring windows closed in late January.",
+      "business_days": 41,
+      "p_below_zero": 0,
+      "p_below_official": 0.281809,
+      "quantiles": {
+        "p05": 10.5832,
+        "p25": 14.171561,
+        "p50": 16.624915,
+        "p75": 18.715304,
+        "p95": 21.752155
+      }
+    },
+    {
+      "label": "Autumn 2027 forecast",
+      "window_end": "2027-09-15",
+      "note": "The fiscal rules are now assessed only at the autumn forecast.",
+      "business_days": 204,
+      "p_below_zero": 0,
+      "p_below_official": 0.412437,
+      "quantiles": {
+        "p05": 8.575329,
+        "p25": 11.990207,
+        "p50": 15.911292,
+        "p75": 20.836335,
+        "p95": 25.776073
+      }
+    }
+  ],
+  "fan": [
+    {
+      "date": "2026-12-10",
+      "p05": 13.580211,
+      "p25": 15.378135,
+      "p50": 16.499986,
+      "p75": 17.689564,
+      "p95": 19.55288
+    },
+    {
+      "date": "2026-12-17",
+      "p05": 12.741297,
+      "p25": 14.858004,
+      "p50": 16.45188,
+      "p75": 18.247114,
+      "p95": 20.388994
+    },
+    {
+      "date": "2026-12-24",
+      "p05": 12.013868,
+      "p25": 14.689425,
+      "p50": 16.486106,
+      "p75": 18.419835,
+      "p95": 20.899546
+    },
+    {
+      "date": "2026-12-31",
+      "p05": 11.523604,
+      "p25": 14.44037,
+      "p50": 16.506847,
+      "p75": 18.629331,
+      "p95": 21.702961
+    },
+    {
+      "date": "2027-01-07",
+      "p05": 11.311237,
+      "p25": 14.381811,
+      "p50": 16.565961,
+      "p75": 18.619014,
+      "p95": 21.794139
+    },
+    {
+      "date": "2027-01-14",
+      "p05": 11.283968,
+      "p25": 14.374491,
+      "p50": 16.539877,
+      "p75": 18.56192,
+      "p95": 21.629692
+    },
+    {
+      "date": "2027-01-21",
+      "p05": 11.128111,
+      "p25": 14.429902,
+      "p50": 16.410336,
+      "p75": 18.717143,
+      "p95": 21.79809
+    },
+    {
+      "date": "2027-01-28",
+      "p05": 10.596473,
+      "p25": 14.18032,
+      "p50": 16.56591,
+      "p75": 18.731317,
+      "p95": 21.830471
+    },
+    {
+      "date": "2027-01-29",
+      "p05": 10.5832,
+      "p25": 14.171561,
+      "p50": 16.624915,
+      "p75": 18.715304,
+      "p95": 21.752155
+    }
+  ],
+  "history": [
+    {
+      "vintage": "October 2024",
+      "date": "2024-10-30",
+      "headroom": 9.9
+    },
+    {
+      "vintage": "March 2025",
+      "date": "2025-03-26",
+      "headroom": 9.9
+    },
+    {
+      "vintage": "November 2025",
+      "date": "2025-11-26",
+      "headroom": 22
+    },
+    {
+      "vintage": "March 2026",
+      "date": "2026-03-26",
+      "headroom": 23.56364
+    },
+    {
+      "vintage": "October 2026",
+      "date": "2026-10-28",
+      "headroom": 14.526715
+    }
+  ],
   "backtest": {
-    "from": "March 2026",
-    "to": "October 2026",
-    "year": "2029-30",
-    "d_gilt_bp": 70.564705,
-    "d_short_bp": 91.868061,
-    "ours_gilt": 5.917268,
-    "ours_short": 5.341591,
-    "obr_gilt": 5,
-    "obr_short": 5.8,
-    "source": "OBR, Economic and fiscal outlook, October 2026, Table 5.8",
-    "ours_total": 11.258859,
-    "obr_total": 10.8
+    "stats": {
+      "events": 7,
+      "points": 24,
+      "rates": {
+        "n": 24,
+        "corr": 0.979009,
+        "mae": 1.87147,
+        "rel_err": 0.288335
+      },
+      "gilt": {
+        "n": 24,
+        "corr": 0.957815,
+        "mae": 1.013694,
+        "rel_err": 0.293433
+      },
+      "short": {
+        "n": 24,
+        "corr": 0.958342,
+        "mae": 1.322376,
+        "rel_err": 0.421962
+      },
+      "inflation": {
+        "n": 24,
+        "corr": 0.274486,
+        "mae": 2.2669,
+        "rel_err": 1.539103
+      }
+    },
+    "points": [
+      {
+        "from": "March 2023",
+        "to": "November 2023",
+        "year": "2025-26",
+        "ahead": 2,
+        "d_gilt_bp": 119.3,
+        "d_short_bp": 144.8,
+        "pred_gilt": 6.58,
+        "pred_short": 13.573,
+        "obr_gilt": 6.718,
+        "obr_short": 9.037,
+        "pred_infl": 1.387,
+        "obr_infl": 10.09
+      },
+      {
+        "from": "March 2023",
+        "to": "November 2023",
+        "year": "2026-27",
+        "ahead": 3,
+        "d_gilt_bp": 117.7,
+        "d_short_bp": 117.5,
+        "pred_gilt": 8.522,
+        "pred_short": 10.2,
+        "obr_gilt": 9.26,
+        "obr_short": 5.921,
+        "pred_infl": 1.895,
+        "obr_infl": 4.246
+      },
+      {
+        "from": "March 2023",
+        "to": "November 2023",
+        "year": "2027-28",
+        "ahead": 4,
+        "d_gilt_bp": 116.7,
+        "d_short_bp": 108.7,
+        "pred_gilt": 10.338,
+        "pred_short": 8.543,
+        "obr_gilt": 11.248,
+        "obr_short": 4.681,
+        "pred_infl": 2.084,
+        "obr_infl": 1.724
+      },
+      {
+        "from": "November 2023",
+        "to": "March 2024",
+        "year": "2025-26",
+        "ahead": 2,
+        "d_gilt_bp": -57.7,
+        "d_short_bp": -104.3,
+        "pred_gilt": -3.45,
+        "pred_short": -9.448,
+        "obr_gilt": -2.262,
+        "obr_short": -7.858,
+        "pred_infl": -2.097,
+        "obr_infl": -2.249
+      },
+      {
+        "from": "November 2023",
+        "to": "March 2024",
+        "year": "2026-27",
+        "ahead": 3,
+        "d_gilt_bp": -56.1,
+        "d_short_bp": -97.4,
+        "pred_gilt": -4.576,
+        "pred_short": -8.085,
+        "obr_gilt": -4.064,
+        "obr_short": -6.808,
+        "pred_infl": -2.189,
+        "obr_infl": -0.657
+      },
+      {
+        "from": "November 2023",
+        "to": "March 2024",
+        "year": "2027-28",
+        "ahead": 4,
+        "d_gilt_bp": -54.3,
+        "d_short_bp": -86.2,
+        "pred_gilt": -5.41,
+        "pred_short": -6.307,
+        "obr_gilt": -4.873,
+        "obr_short": -5.404,
+        "pred_infl": -2.673,
+        "obr_infl": -0.561
+      },
+      {
+        "from": "November 2023",
+        "to": "March 2024",
+        "year": "2028-29",
+        "ahead": 5,
+        "d_gilt_bp": -52.5,
+        "d_short_bp": -75.7,
+        "pred_gilt": -6.339,
+        "pred_short": -4.971,
+        "obr_gilt": -6.192,
+        "obr_short": -3.994,
+        "pred_infl": -3.161,
+        "obr_infl": -1.297
+      },
+      {
+        "from": "March 2024",
+        "to": "October 2024",
+        "year": "2026-27",
+        "ahead": 2,
+        "d_gilt_bp": -4.1,
+        "d_short_bp": 16.1,
+        "pred_gilt": -0.235,
+        "pred_short": 1.093,
+        "obr_gilt": 0.714,
+        "obr_short": 1.875,
+        "pred_infl": 0.87,
+        "obr_infl": 1.278
+      },
+      {
+        "from": "March 2024",
+        "to": "October 2024",
+        "year": "2027-28",
+        "ahead": 3,
+        "d_gilt_bp": -5.9,
+        "d_short_bp": 11,
+        "pred_gilt": -0.451,
+        "pred_short": 0.629,
+        "obr_gilt": 1.04,
+        "obr_short": 1.337,
+        "pred_infl": 1.031,
+        "obr_infl": 0.517
+      },
+      {
+        "from": "March 2024",
+        "to": "October 2024",
+        "year": "2028-29",
+        "ahead": 4,
+        "d_gilt_bp": -7.6,
+        "d_short_bp": 3.4,
+        "pred_gilt": -0.729,
+        "pred_short": 0.169,
+        "obr_gilt": 1.155,
+        "obr_short": 0.844,
+        "pred_infl": 0.562,
+        "obr_infl": 0.315
+      },
+      {
+        "from": "October 2024",
+        "to": "March 2025",
+        "year": "2026-27",
+        "ahead": 2,
+        "d_gilt_bp": 61.9,
+        "d_short_bp": 42,
+        "pred_gilt": 3.979,
+        "pred_short": 3.037,
+        "obr_gilt": 1.705,
+        "obr_short": 1.38,
+        "pred_infl": -1.299,
+        "obr_infl": -0.425
+      },
+      {
+        "from": "October 2024",
+        "to": "March 2025",
+        "year": "2027-28",
+        "ahead": 3,
+        "d_gilt_bp": 63.4,
+        "d_short_bp": 46.2,
+        "pred_gilt": 5.325,
+        "pred_short": 2.866,
+        "obr_gilt": 2.62,
+        "obr_short": 1.554,
+        "pred_infl": -0.422,
+        "obr_infl": -0.279
+      },
+      {
+        "from": "October 2024",
+        "to": "March 2025",
+        "year": "2028-29",
+        "ahead": 4,
+        "d_gilt_bp": 64.4,
+        "d_short_bp": 49.1,
+        "pred_gilt": 6.684,
+        "pred_short": 2.638,
+        "obr_gilt": 3.604,
+        "obr_short": 1.587,
+        "pred_infl": 0.408,
+        "obr_infl": -0.275
+      },
+      {
+        "from": "October 2024",
+        "to": "March 2025",
+        "year": "2029-30",
+        "ahead": 5,
+        "d_gilt_bp": 65.2,
+        "d_short_bp": 50.4,
+        "pred_gilt": 7.792,
+        "pred_short": 2.35,
+        "obr_gilt": 4.825,
+        "obr_short": 1.512,
+        "pred_infl": 0.676,
+        "obr_infl": 1.436
+      },
+      {
+        "from": "March 2025",
+        "to": "November 2025",
+        "year": "2027-28",
+        "ahead": 2,
+        "d_gilt_bp": 15.5,
+        "d_short_bp": -19.4,
+        "pred_gilt": 1.342,
+        "pred_short": -1.208,
+        "obr_gilt": 0.804,
+        "obr_short": -0.576,
+        "pred_infl": -5.824,
+        "obr_infl": 0.186
+      },
+      {
+        "from": "March 2025",
+        "to": "November 2025",
+        "year": "2028-29",
+        "ahead": 3,
+        "d_gilt_bp": 18.4,
+        "d_short_bp": -9.7,
+        "pred_gilt": 1.972,
+        "pred_short": -0.523,
+        "obr_gilt": 1.317,
+        "obr_short": 0.497,
+        "pred_infl": -5.642,
+        "obr_infl": 0.809
+      },
+      {
+        "from": "March 2025",
+        "to": "November 2025",
+        "year": "2029-30",
+        "ahead": 4,
+        "d_gilt_bp": 21.5,
+        "d_short_bp": -0.1,
+        "pred_gilt": 2.656,
+        "pred_short": -0.004,
+        "obr_gilt": 1.87,
+        "obr_short": 1.412,
+        "pred_infl": -5.391,
+        "obr_infl": 1.439
+      },
+      {
+        "from": "November 2025",
+        "to": "March 2026",
+        "year": "2027-28",
+        "ahead": 2,
+        "d_gilt_bp": -12.6,
+        "d_short_bp": -6.4,
+        "pred_gilt": -0.827,
+        "pred_short": -0.429,
+        "obr_gilt": -0.413,
+        "obr_short": -0.087,
+        "pred_infl": 0.402,
+        "obr_infl": -1.39
+      },
+      {
+        "from": "November 2025",
+        "to": "March 2026",
+        "year": "2028-29",
+        "ahead": 3,
+        "d_gilt_bp": -13.3,
+        "d_short_bp": 4.7,
+        "pred_gilt": -1.178,
+        "pred_short": 0.288,
+        "obr_gilt": -0.966,
+        "obr_short": 0.148,
+        "pred_infl": 0.625,
+        "obr_infl": -1.063
+      },
+      {
+        "from": "November 2025",
+        "to": "March 2026",
+        "year": "2029-30",
+        "ahead": 4,
+        "d_gilt_bp": -14.1,
+        "d_short_bp": 7.4,
+        "pred_gilt": -1.52,
+        "pred_short": 0.407,
+        "obr_gilt": -1.117,
+        "obr_short": 0.226,
+        "pred_infl": 0.639,
+        "obr_infl": -0.853
+      },
+      {
+        "from": "November 2025",
+        "to": "March 2026",
+        "year": "2030-31",
+        "ahead": 5,
+        "d_gilt_bp": -14.9,
+        "d_short_bp": 6.6,
+        "pred_gilt": -1.875,
+        "pred_short": 0.318,
+        "obr_gilt": -2.187,
+        "obr_short": 0.224,
+        "pred_infl": 0.436,
+        "obr_infl": -0.623
+      },
+      {
+        "from": "March 2026",
+        "to": "October 2026",
+        "year": "2028-29",
+        "ahead": 2,
+        "d_gilt_bp": 64.7,
+        "d_short_bp": 105.7,
+        "pred_gilt": 4.038,
+        "pred_short": 6.684,
+        "obr_gilt": 3.667,
+        "obr_short": 7.685,
+        "pred_infl": 5.051,
+        "obr_infl": 1.286
+      },
+      {
+        "from": "March 2026",
+        "to": "October 2026",
+        "year": "2029-30",
+        "ahead": 3,
+        "d_gilt_bp": 62,
+        "d_short_bp": 81.1,
+        "pred_gilt": 5.2,
+        "pred_short": 4.713,
+        "obr_gilt": 4.972,
+        "obr_short": 5.838,
+        "pred_infl": 4.363,
+        "obr_infl": 1.117
+      },
+      {
+        "from": "March 2026",
+        "to": "October 2026",
+        "year": "2030-31",
+        "ahead": 4,
+        "d_gilt_bp": 59.9,
+        "d_short_bp": 67.1,
+        "pred_gilt": 6.206,
+        "pred_short": 3.384,
+        "obr_gilt": 5.317,
+        "obr_short": 4.727,
+        "pred_infl": 2.602,
+        "obr_infl": 1.232
+      }
+    ]
   },
   "series": [
     {
       "date": "2026-09-01",
       "headroom": 16.37,
       "gilt": 0.85,
-      "short": 0.99
+      "short": 0.99,
+      "y10": 5.207,
+      "y30": 5.965,
+      "bank_rate": 4.518
     },
     {
       "date": "2026-09-02",
       "headroom": 16.25,
       "gilt": 0.56,
-      "short": 1.16
+      "short": 1.16,
+      "y10": 5.242,
+      "y30": 5.994,
+      "bank_rate": 4.49
     },
     {
       "date": "2026-09-03",
       "headroom": 17.5,
       "gilt": 1.26,
-      "short": 1.71
+      "short": 1.71,
+      "y10": 5.158,
+      "y30": 5.923,
+      "bank_rate": 4.401
     },
     {
       "date": "2026-09-04",
       "headroom": 17.6,
       "gilt": 1.41,
-      "short": 1.66
+      "short": 1.66,
+      "y10": 5.143,
+      "y30": 5.903,
+      "bank_rate": 4.41
     },
     {
       "date": "2026-09-07",
       "headroom": 16.95,
       "gilt": 1.12,
-      "short": 1.3
+      "short": 1.3,
+      "y10": 5.177,
+      "y30": 5.937,
+      "bank_rate": 4.468
     },
     {
       "date": "2026-09-08",
       "headroom": 17.11,
       "gilt": 1.29,
-      "short": 1.29
+      "short": 1.29,
+      "y10": 5.163,
+      "y30": 5.912,
+      "bank_rate": 4.47
     },
     {
       "date": "2026-09-09",
       "headroom": 15.77,
       "gilt": 0.61,
-      "short": 0.63
+      "short": 0.63,
+      "y10": 5.249,
+      "y30": 5.972,
+      "bank_rate": 4.576
     },
     {
       "date": "2026-09-10",
       "headroom": 14.17,
       "gilt": -0.12,
-      "short": -0.24
+      "short": -0.24,
+      "y10": 5.357,
+      "y30": 6.015,
+      "bank_rate": 4.717
     },
     {
       "date": "2026-09-11",
       "headroom": 14.58,
       "gilt": -0.05,
-      "short": 0.1
+      "short": 0.1,
+      "y10": 5.348,
+      "y30": 6.012,
+      "bank_rate": 4.662
     },
     {
       "date": "2026-09-14",
       "headroom": 14.2,
       "gilt": -0.18,
-      "short": -0.14
+      "short": -0.14,
+      "y10": 5.388,
+      "y30": 5.989,
+      "bank_rate": 4.702
     },
     {
       "date": "2026-09-15",
       "headroom": 13.92,
       "gilt": -0.26,
-      "short": -0.35
+      "short": -0.35,
+      "y10": 5.386,
+      "y30": 6.016,
+      "bank_rate": 4.734
     },
     {
       "date": "2026-09-16",
       "headroom": 15.39,
       "gilt": 0.51,
-      "short": 0.35
+      "short": 0.35,
+      "y10": 5.288,
+      "y30": 5.942,
+      "bank_rate": 4.621
     },
     {
       "date": "2026-09-17",
       "headroom": 16.48,
       "gilt": 1.52,
-      "short": 0.44
+      "short": 0.44,
+      "y10": 5.207,
+      "y30": 5.783,
+      "bank_rate": 4.607
     },
     {
       "date": "2026-09-18",
       "headroom": 15.87,
       "gilt": 1.2,
-      "short": 0.15
+      "short": 0.15,
+      "y10": 5.29,
+      "y30": 5.746,
+      "bank_rate": 4.654
     },
     {
       "date": "2026-09-21",
       "headroom": 16.97,
       "gilt": 1.79,
-      "short": 0.65
+      "short": 0.65,
+      "y10": 5.194,
+      "y30": 5.73,
+      "bank_rate": 4.574
     },
     {
       "date": "2026-09-22",
       "headroom": 16.62,
       "gilt": 1.57,
-      "short": 0.53
+      "short": 0.53,
+      "y10": 5.211,
+      "y30": 5.771,
+      "bank_rate": 4.593
     },
     {
       "date": "2026-09-23",
       "headroom": 14.87,
       "gilt": 0.79,
-      "short": -0.45
+      "short": -0.45,
+      "y10": 5.306,
+      "y30": 5.843,
+      "bank_rate": 4.751
     },
     {
       "date": "2026-09-24",
       "headroom": 14.55,
       "gilt": 0.28,
-      "short": -0.26
+      "short": -0.26,
+      "y10": 5.361,
+      "y30": 5.901,
+      "bank_rate": 4.72
     },
     {
       "date": "2026-09-25",
       "headroom": 14.46,
       "gilt": 0.04,
-      "short": -0.1
+      "short": -0.1,
+      "y10": 5.384,
+      "y30": 5.93,
+      "bank_rate": 4.695
     },
     {
       "date": "2026-09-28",
       "headroom": 13.8,
       "gilt": -0.19,
-      "short": -0.54
+      "short": -0.54,
+      "y10": 5.412,
+      "y30": 5.96,
+      "bank_rate": 4.765
     },
     {
       "date": "2026-09-29",
       "headroom": 13.95,
       "gilt": -0.03,
-      "short": -0.55
+      "short": -0.55,
+      "y10": 5.381,
+      "y30": 5.963,
+      "bank_rate": 4.767
     },
     {
       "date": "2026-09-30",
       "headroom": 13.73,
       "gilt": -0.27,
-      "short": -0.52
+      "short": -0.52,
+      "y10": 5.403,
+      "y30": 5.997,
+      "bank_rate": 4.763
     },
     {
       "date": "2026-10-01",
       "headroom": 13.93,
       "gilt": -0.53,
-      "short": -0.07
+      "short": -0.07,
+      "y10": 5.424,
+      "y30": 6.039,
+      "bank_rate": 4.69
     },
     {
       "date": "2026-10-02",
       "headroom": 14.66,
       "gilt": 0.22,
-      "short": -0.09
+      "short": -0.09,
+      "y10": 5.354,
+      "y30": 5.943,
+      "bank_rate": 4.693
     },
     {
       "date": "2026-10-05",
       "headroom": 13.75,
       "gilt": -0.38,
-      "short": -0.4
+      "short": -0.4,
+      "y10": 5.419,
+      "y30": 6.01,
+      "bank_rate": 4.744
     },
     {
       "date": "2026-10-06",
       "headroom": 14.37,
       "gilt": 0.09,
-      "short": -0.24
+      "short": -0.24,
+      "y10": 5.368,
+      "y30": 5.96,
+      "bank_rate": 4.717
     },
     {
       "date": "2026-10-07",
       "headroom": 13.56,
       "gilt": -0.6,
-      "short": -0.37
+      "short": -0.37,
+      "y10": 5.441,
+      "y30": 6.039,
+      "bank_rate": 4.738
     },
     {
       "date": "2026-10-08",
       "headroom": 13.3,
       "gilt": -0.83,
-      "short": -0.39
+      "short": -0.39,
+      "y10": 5.478,
+      "y30": 6.048,
+      "bank_rate": 4.742
     },
     {
       "date": "2026-10-09",
       "headroom": 13.43,
       "gilt": -0.51,
-      "short": -0.59
+      "short": -0.59,
+      "y10": 5.445,
+      "y30": 6.008,
+      "bank_rate": 4.774
     },
     {
       "date": "2026-10-12",
       "headroom": 13.48,
       "gilt": -0.28,
-      "short": -0.76
+      "short": -0.76,
+      "y10": 5.429,
+      "y30": 5.969,
+      "bank_rate": 4.801
     },
     {
       "date": "2026-10-13",
       "headroom": 13.6,
       "gilt": -0.2,
-      "short": -0.73
+      "short": -0.73,
+      "y10": 5.428,
+      "y30": 5.951,
+      "bank_rate": 4.796
     },
     {
       "date": "2026-10-14",
       "headroom": 14.11,
       "gilt": -0.16,
-      "short": -0.26
+      "short": -0.26,
+      "y10": 5.42,
+      "y30": 5.95,
+      "bank_rate": 4.72
     },
     {
       "date": "2026-10-15",
       "headroom": 14.91,
       "gilt": 0.57,
-      "short": -0.19
+      "short": -0.19,
+      "y10": 5.344,
+      "y30": 5.864,
+      "bank_rate": 4.709
     },
     {
       "date": "2026-10-16",
       "headroom": 14.69,
       "gilt": 0.63,
-      "short": -0.47
+      "short": -0.47,
+      "y10": 5.337,
+      "y30": 5.851,
+      "bank_rate": 4.755
     },
     {
       "date": "2026-10-19",
       "headroom": 13.78,
       "gilt": 0.01,
-      "short": -0.75
+      "short": -0.75,
+      "y10": 5.414,
+      "y30": 5.915,
+      "bank_rate": 4.8
     },
     {
       "date": "2026-10-20",
       "headroom": 14.11,
       "gilt": 0.37,
-      "short": -0.79
+      "short": -0.79,
+      "y10": 5.384,
+      "y30": 5.853,
+      "bank_rate": 4.806
     },
     {
       "date": "2026-10-21",
       "headroom": 14.77,
       "gilt": 0.61,
-      "short": -0.36
+      "short": -0.36,
+      "y10": 5.368,
+      "y30": 5.805,
+      "bank_rate": 4.737
     },
     {
       "date": "2026-10-22",
       "headroom": 15.62,
       "gilt": 1.19,
-      "short": -0.1
+      "short": -0.1,
+      "y10": 5.312,
+      "y30": 5.718,
+      "bank_rate": 4.695
     },
     {
       "date": "2026-10-23",
       "headroom": 14.93,
       "gilt": 0.83,
-      "short": -0.43
+      "short": -0.43,
+      "y10": 5.348,
+      "y30": 5.77,
+      "bank_rate": 4.747
     },
     {
       "date": "2026-10-26",
       "headroom": 15.14,
       "gilt": 1.02,
-      "short": -0.41
+      "short": -0.41,
+      "y10": 5.326,
+      "y30": 5.753,
+      "bank_rate": 4.745
     },
     {
       "date": "2026-10-27",
       "headroom": 15.15,
       "gilt": 1.08,
-      "short": -0.45
+      "short": -0.45,
+      "y10": 5.322,
+      "y30": 5.743,
+      "bank_rate": 4.752
     },
     {
       "date": "2026-10-28",
       "headroom": 15.33,
       "gilt": 1.13,
-      "short": -0.32
+      "short": -0.32,
+      "y10": 5.326,
+      "y30": 5.728,
+      "bank_rate": 4.731
     },
     {
       "date": "2026-10-29",
       "headroom": 15.91,
       "gilt": 1.49,
-      "short": -0.11
+      "short": -0.11,
+      "y10": 5.276,
+      "y30": 5.704,
+      "bank_rate": 4.696
     },
     {
       "date": "2026-10-30",
       "headroom": 15.92,
       "gilt": 1.43,
-      "short": -0.04
+      "short": -0.04,
+      "y10": 5.277,
+      "y30": 5.723,
+      "bank_rate": 4.684
     },
     {
       "date": "2026-11-02",
       "headroom": 17.29,
       "gilt": 2.27,
-      "short": 0.5
+      "short": 0.5,
+      "y10": 5.181,
+      "y30": 5.639,
+      "bank_rate": 4.597
     },
     {
       "date": "2026-11-03",
       "headroom": 16.49,
       "gilt": 1.8,
-      "short": 0.16
+      "short": 0.16,
+      "y10": 5.231,
+      "y30": 5.694,
+      "bank_rate": 4.652
     },
     {
       "date": "2026-11-04",
       "headroom": 18.07,
       "gilt": 2.49,
-      "short": 1.06
+      "short": 1.06,
+      "y10": 5.146,
+      "y30": 5.626,
+      "bank_rate": 4.507
     },
     {
       "date": "2026-11-05",
       "headroom": 18.31,
       "gilt": 2.6,
-      "short": 1.19
+      "short": 1.19,
+      "y10": 5.132,
+      "y30": 5.626,
+      "bank_rate": 4.486
     },
     {
       "date": "2026-11-06",
       "headroom": 18.09,
       "gilt": 2.53,
-      "short": 1.03
+      "short": 1.03,
+      "y10": 5.142,
+      "y30": 5.624,
+      "bank_rate": 4.511
     },
     {
       "date": "2026-11-09",
       "headroom": 18.22,
       "gilt": 2.68,
-      "short": 1.01
+      "short": 1.01,
+      "y10": 5.127,
+      "y30": 5.608,
+      "bank_rate": 4.515
     },
     {
       "date": "2026-11-10",
       "headroom": 17.12,
       "gilt": 2.22,
-      "short": 0.37
+      "short": 0.37,
+      "y10": 5.19,
+      "y30": 5.645,
+      "bank_rate": 4.618
     },
     {
       "date": "2026-11-11",
       "headroom": 16.91,
       "gilt": 2.09,
-      "short": 0.3
+      "short": 0.3,
+      "y10": 5.211,
+      "y30": 5.65,
+      "bank_rate": 4.63
     },
     {
       "date": "2026-11-12",
       "headroom": 15.85,
       "gilt": 1.62,
-      "short": -0.29
+      "short": -0.29,
+      "y10": 5.262,
+      "y30": 5.704,
+      "bank_rate": 4.726
     },
     {
       "date": "2026-11-13",
       "headroom": 15.08,
       "gilt": 0.97,
-      "short": -0.42
+      "short": -0.42,
+      "y10": 5.322,
+      "y30": 5.796,
+      "bank_rate": 4.746
     },
     {
       "date": "2026-11-16",
       "headroom": 14.8,
       "gilt": 0.9,
-      "short": -0.62
+      "short": -0.62,
+      "y10": 5.334,
+      "y30": 5.8,
+      "bank_rate": 4.779
     },
     {
       "date": "2026-11-17",
       "headroom": 14.48,
       "gilt": 0.49,
-      "short": -0.54
+      "short": -0.54,
+      "y10": 5.375,
+      "y30": 5.853,
+      "bank_rate": 4.766
     },
     {
       "date": "2026-11-18",
       "headroom": 15.78,
       "gilt": 1.24,
-      "short": 0.01
+      "short": 0.01,
+      "y10": 5.289,
+      "y30": 5.771,
+      "bank_rate": 4.677
     },
     {
       "date": "2026-11-19",
       "headroom": 15.43,
       "gilt": 1.12,
-      "short": -0.22
+      "short": -0.22,
+      "y10": 5.303,
+      "y30": 5.783,
+      "bank_rate": 4.714
     },
     {
       "date": "2026-11-20",
       "headroom": 16.64,
       "gilt": 1.68,
-      "short": 0.43
+      "short": 0.43,
+      "y10": 5.233,
+      "y30": 5.735,
+      "bank_rate": 4.609
     },
     {
       "date": "2026-11-23",
       "headroom": 17,
       "gilt": 2.13,
-      "short": 0.35
+      "short": 0.35,
+      "y10": 5.193,
+      "y30": 5.674,
+      "bank_rate": 4.622
     },
     {
       "date": "2026-11-24",
       "headroom": 17.23,
       "gilt": 2.2,
-      "short": 0.51
+      "short": 0.51,
+      "y10": 5.18,
+      "y30": 5.677,
+      "bank_rate": 4.597
     },
     {
       "date": "2026-11-25",
       "headroom": 18.26,
       "gilt": 2.58,
-      "short": 1.16
+      "short": 1.16,
+      "y10": 5.13,
+      "y30": 5.661,
+      "bank_rate": 4.491
     },
     {
       "date": "2026-11-26",
       "headroom": 18.13,
       "gilt": 2.55,
-      "short": 1.05
+      "short": 1.05,
+      "y10": 5.144,
+      "y30": 5.642,
+      "bank_rate": 4.509
     },
     {
       "date": "2026-11-27",
       "headroom": 17.74,
       "gilt": 2.38,
-      "short": 0.83
+      "short": 0.83,
+      "y10": 5.164,
+      "y30": 5.656,
+      "bank_rate": 4.544
     },
     {
       "date": "2026-11-30",
       "headroom": 17.62,
       "gilt": 2.37,
-      "short": 0.72
+      "short": 0.72,
+      "y10": 5.169,
+      "y30": 5.648,
+      "bank_rate": 4.562
     },
     {
       "date": "2026-12-01",
       "headroom": 16.35,
       "gilt": 1.69,
-      "short": 0.13
+      "short": 0.13,
+      "y10": 5.245,
+      "y30": 5.72,
+      "bank_rate": 4.658
     },
     {
       "date": "2026-12-02",
       "headroom": 16.68,
       "gilt": 1.82,
-      "short": 0.33
+      "short": 0.33,
+      "y10": 5.23,
+      "y30": 5.706,
+      "bank_rate": 4.625
     },
     {
       "date": "2026-12-03",
       "headroom": 16.56,
       "gilt": 1.77,
-      "short": 0.26
+      "short": 0.26,
+      "y10": 5.235,
+      "y30": 5.715,
+      "bank_rate": 4.636
     }
   ]
 }
