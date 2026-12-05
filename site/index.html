@@ -6,76 +6,95 @@
 <title>UK fiscal headroom, marked to market</title>
 <meta name="description" content="A daily estimate of the UK Chancellor's fiscal headroom against the stability rule, updated for moves in gilt yields and Bank Rate expectations since the last OBR forecast.">
 <style>
+  /* GOV.UK Design System look (colours, type scale, spacing). No crown,
+     no GOV.UK wordmark: this is independent analysis, not a government site. */
   :root {
-    --surface: #ffffff; --surface-2: #f6f6f4; --rule: #e3e3e0;
-    --text: #191919; --text-2: #666666; --grid: #ececea;
-    --line: #257de0; --pos: #257de0; --neg: #ec4647; --ref: #8a8a8a;
-    --band: rgba(25,25,25,0.06);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --surface: #191919; --surface-2: #222221; --rule: #333331;
-      --text: #efefef; --text-2: #9c9c9c; --grid: #2c2c2b;
-      --line: #338ced; --pos: #338ced; --neg: #eb6263; --ref: #8a8a8a;
-      --band: rgba(239,239,239,0.07);
-    }
+    --surface: #ffffff; --surface-2: #f3f2f1; --rule: #b1b4b6;
+    --text: #0b0c0c; --text-2: #505a5f; --grid: #e5e6e7;
+    --brand: #1d70b8; --line: #1d70b8; --pos: #1d70b8; --neg: #d4351c; --ref: #505a5f;
+    --band: rgba(11,12,12,0.07); --focus: #ffdd00;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--surface); color: var(--text);
-    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    font-variant-numeric: tabular-nums;
+    font: 19px/1.32 Arial, "Helvetica Neue", Helvetica, sans-serif;
+    font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 880px; margin: 0 auto; padding: 40px 20px 64px; }
-  .eyebrow { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--text-2); margin: 0 0 8px; }
-  h1 { font-size: 22px; font-weight: 600; margin: 0 0 28px; }
-  .hero { font-size: 64px; font-weight: 650; line-height: 1; letter-spacing: -0.02em; margin: 0; }
-  .hero small { font-size: 26px; font-weight: 500; color: var(--text-2); margin-left: 4px; }
-  .sub { color: var(--text-2); margin: 12px 0 0; max-width: 640px; }
-  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 32px 0 8px; }
-  .tile { background: var(--surface-2); border-radius: 8px; padding: 14px 16px; }
-  .tile .label { font-size: 13px; color: var(--text-2); }
-  .tile .value { font-size: 21px; font-weight: 600; margin-top: 2px; white-space: nowrap; }
-  .tile .note { font-size: 12px; color: var(--text-2); }
-  h2 { font-size: 17px; font-weight: 600; margin: 48px 0 4px; }
-  .caption { font-size: 14px; color: var(--text-2); margin: 0 0 12px; }
+  .masthead { background: var(--brand); color: #fff; }
+  .masthead .inner { max-width: 960px; margin: 0 auto; padding: 14px 30px; font-weight: 700; font-size: 20px; }
+  .masthead a { color: #fff; text-decoration: none; }
+  .masthead a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+  .phase { max-width: 960px; margin: 0 auto; padding: 10px 30px; border-bottom: 1px solid var(--rule); font-size: 16px; }
+  .tag { display: inline-block; background: #bbd4ea; color: #0c2d4a; font-weight: 700; font-size: 16px; padding: 2px 8px 1px; margin-right: 10px; }
+  main { max-width: 960px; margin: 0 auto; padding: 30px 30px 60px; }
+  .eyebrow { font-size: 19px; color: var(--text-2); margin: 0 0 5px; }
+  h1 { font-size: 48px; line-height: 1.04; font-weight: 700; margin: 0 0 30px; }
+  .panel { background: var(--brand); color: #fff; padding: 25px 30px 30px; margin: 0 0 30px; }
+  .panel .label { font-size: 19px; font-weight: 700; margin: 0 0 10px; }
+  .hero { font-size: 80px; font-weight: 700; line-height: 1; margin: 0; }
+  .hero small { font-size: 36px; margin-left: 2px; }
+  .sub { margin: 15px 0 0; font-size: 19px; max-width: 640px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 15px; margin: 0 0 10px; }
+  .tile { border-left: 5px solid var(--brand); background: var(--surface-2); padding: 12px 15px 15px; }
+  .tile .label { font-size: 16px; color: var(--text-2); }
+  .tile .value { font-size: 27px; font-weight: 700; margin-top: 4px; white-space: nowrap; }
+  .tile .note { font-size: 14px; color: var(--text-2); margin-top: 2px; }
+  h2 { font-size: 36px; line-height: 1.11; font-weight: 700; margin: 50px 0 10px; }
+  h3 { font-size: 24px; font-weight: 700; margin: 30px 0 10px; }
+  .caption { font-size: 19px; color: var(--text-2); margin: 0 0 15px; max-width: 720px; }
   .chart { position: relative; }
   .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .axis text, .annot { font-size: 12px; fill: var(--text-2); }
+  .axis text, .annot { font-size: 14px; fill: var(--text-2); font-family: Arial, sans-serif; }
   .tip {
-    position: absolute; pointer-events: none; background: var(--surface); color: var(--text);
-    border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; font-size: 13px;
-    box-shadow: 0 2px 8px rgba(0,0,0,.12); white-space: nowrap; display: none; z-index: 2;
+    position: absolute; pointer-events: none; background: #fff; color: var(--text);
+    border: 2px solid var(--text); padding: 8px 10px; font-size: 16px;
+    white-space: nowrap; display: none; z-index: 2;
   }
-  .tip b { font-weight: 600; }
+  .tip b { font-weight: 700; }
   .tip .muted { color: var(--text-2); }
-  .legend { display: flex; gap: 18px; font-size: 13px; color: var(--text-2); margin: 0 0 8px; flex-wrap: wrap; }
-  .legend span::before { content: ""; display: inline-block; width: 14px; height: 0; vertical-align: middle; margin-right: 6px; border-top: 2px solid var(--line); }
+  .legend { display: flex; gap: 20px; font-size: 16px; margin: 0 0 10px; flex-wrap: wrap; }
+  .legend span::before { content: ""; display: inline-block; width: 18px; height: 0; vertical-align: middle; margin-right: 8px; border-top: 3px solid var(--line); }
   .legend .ref::before { border-top: 2px dashed var(--ref); }
-  .legend .band::before { height: 10px; border: 0; background: var(--band); }
-  table { border-collapse: collapse; width: 100%; font-size: 14px; }
-  th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--rule); }
+  .legend .band::before { height: 14px; border: 0; background: var(--band); }
+  table { border-collapse: collapse; width: 100%; font-size: 19px; }
+  th, td { text-align: right; padding: 10px 20px 10px 0; border-bottom: 1px solid var(--rule); }
   th:first-child, td:first-child { text-align: left; }
-  th { font-weight: 600; color: var(--text-2); font-size: 13px; }
-  details { margin-top: 12px; font-size: 14px; }
-  summary { cursor: pointer; color: var(--text-2); }
-  .scroll { max-height: 320px; overflow: auto; margin-top: 8px; }
+  th { font-weight: 700; }
+  details { margin-top: 15px; font-size: 19px; }
+  summary { cursor: pointer; color: var(--brand); text-decoration: underline; text-underline-offset: .1em; }
+  summary::marker { color: var(--text); }
+  .scroll { max-height: 360px; overflow: auto; margin-top: 10px; border-left: 5px solid var(--rule); padding-left: 15px; }
   p, li { max-width: 720px; }
-  .method p, .method li { font-size: 15px; }
-  code { font-size: 13px; background: var(--surface-2); padding: 1px 4px; border-radius: 4px; }
-  a { color: var(--line); }
-  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--text-2); }
+  ul { padding-left: 20px; } li { margin-bottom: 8px; }
+  a { color: var(--brand); text-underline-offset: .1em; }
+  a:hover { color: #003078; text-decoration-thickness: 3px; }
+  a:focus, summary:focus { outline: 3px solid transparent; background: var(--focus); color: var(--text); box-shadow: 0 -2px var(--focus), 0 4px var(--text); text-decoration: none; }
+  .inset { border-left: 10px solid var(--rule); padding: 15px; margin: 20px 0; max-width: 720px; }
+  footer { border-top: 1px solid var(--rule); background: var(--surface-2); }
+  footer .inner { max-width: 960px; margin: 0 auto; padding: 25px 30px 40px; font-size: 16px; color: var(--text-2); }
+  footer p { margin: 0 0 10px; }
   .err { color: var(--neg); }
-  @media (max-width: 560px) { .hero { font-size: 48px; } }
+  @media (max-width: 640px) {
+    body { font-size: 16px; } h1 { font-size: 32px; } h2 { font-size: 24px; }
+    .hero { font-size: 53px; } .hero small { font-size: 26px; }
+    main, .masthead .inner, .phase, footer .inner { padding-left: 15px; padding-right: 15px; }
+    .panel { padding: 20px 15px; } .tile .value { font-size: 21px; }
+    table, details, .caption, .sub { font-size: 16px; }
+  }
 </style>
 </head>
 <body>
+<header class="masthead"><div class="inner"><a href="./">Fiscal headroom tracker</a></div></header>
+<div class="phase"><span class="tag">Beta</span>Independent analysis. Not an official statistic, and not affiliated with HM Treasury or the OBR.</div>
 <main>
-  <p class="eyebrow">UK public finances · updated each working day</p>
+  <p class="eyebrow">UK public finances</p>
   <h1>Fiscal headroom, marked to market</h1>
 
-  <p class="hero" id="hero">…</p>
-  <p class="sub" id="sub">Loading…</p>
+  <div class="panel">
+    <p class="label">Market-implied headroom against the stability rule</p>
+    <p class="hero" id="hero">…</p>
+    <p class="sub" id="sub">Loading…</p>
+  </div>
 
   <div class="tiles" id="tiles"></div>
 
@@ -104,12 +123,12 @@
       <li><b>Bank Rate.</b> The change in the average OIS forward rate over the target year, from the Bank of England's fitted OIS curve, multiplied by the ready-reckoner cost of a 1 percentage point rise in short rates (GBP <span id="ks"></span>bn).</li>
       <li><b>Reference.</b> Both are measured against their average over the OBR's own fiscal-forecast window: <span id="win"></span>.</li>
     </ul>
-    <h2>Does it work?</h2>
+    <h3>Does it work?</h3>
     <p class="caption">Backtest: the same method applied to the move between the OBR's <span id="bt-from"></span> and <span id="bt-to"></span> windows, using the <span id="bt-from2"></span> ready reckoner, against the OBR's own attribution of the change in debt interest in <span class="ty"></span>.</p>
     <table id="bt"><thead><tr><th></th><th>Rate move</th><th>This method</th><th>OBR</th></tr></thead><tbody></tbody></table>
     <p class="caption" id="bt-src" style="margin-top:8px"></p>
 
-    <h2>What this is not</h2>
+    <h3>What this is not</h3>
     <ul>
       <li>It is not an OBR forecast. The official figure only changes at fiscal events.</li>
       <li>It covers interest rates only. Inflation (which raises the cost of index-linked gilts), borrowing outturns, growth and tax receipts are held at the OBR's forecast.</li>
@@ -117,13 +136,14 @@
     </ul>
   </section>
 
-  <footer>
+</main>
+  <footer><div class="inner"><p>
     Data: <a href="https://obr.uk/efo/">OBR Economic and fiscal outlook</a> and debt interest ready reckoner; <a href="https://www.bankofengland.co.uk/statistics/yield-curves">Bank of England yield curves</a>.
     Built with the R packages <a href="https://cran.r-project.org/package=obr">obr</a> and <a href="https://cran.r-project.org/package=boe">boe</a>.
     <a href="data/headroom.csv">Download the data (CSV)</a>.
-    <span id="gen"></span>
-  </footer>
-</main>
+    <span id="gen"></span></p>
+    <p>Independent analysis by Charles Coverdale. Code and method on <a href="https://github.com/charlescoverdale/headroom">GitHub</a>.</p>
+  </div></footer>
 
 <script>
 (async function () {
@@ -149,13 +169,13 @@
   // ---- Headline -----------------------------------------------------------
   $("hero").innerHTML = "GBP " + L.headroom.toFixed(1) + "<small>bn</small>";
   $("sub").textContent =
-    "Market-implied headroom against the stability rule in " + E.target_year +
-    ", at market prices on " + longDate(L.date) + ". The OBR's official figure at the " +
+    "Target year " + E.target_year + ", at market prices on " + longDate(L.date) +
+    ". The OBR's official figure at the " +
     E.vintage + " forecast was " + bn(E.official_headroom) + ".";
 
   const tiles = [
     ["Change since the OBR forecast", sbn(L.change_since), "rates since the " + longDate(E.window_end) + " window"],
-    ["Change on the day", sbn(L.change_1d, 2), "vs previous working day"],
+    ["Change on the day", sbn(L.change_1d), "vs previous working day"],
     ["From gilt yields", sbn(L.gilt_contrib), "gilt measure " + sbp(L.d_gilt_bp)],
     ["From Bank Rate expectations", sbn(L.short_contrib), "OIS measure " + sbp(L.d_short_bp)],
     ["Rise that would erase it", "+" + L.wipeout_bp.toFixed(0) + "bp", "on gilts and Bank Rate together"],
@@ -261,11 +281,11 @@
     const x = (v) => m.l + ((v - min) / (max - min)) * (W - m.l - m.r);
     bars.forEach((b, i) => {
       const yy = m.t + i * rowH, bh = 22, top = yy + (rowH - bh) / 2;
-      el("text", { x: 0, y: top + bh / 2 + 4, style: "font-size:13px;fill:var(--text)" }, svg).textContent = b.k;
+      el("text", { x: 0, y: top + bh / 2 + 4, style: "font-size:16px;fill:var(--text)" }, svg).textContent = b.k;
       const x0 = x(Math.min(b.a, b.b)), x1 = x(Math.max(b.a, b.b));
       const fill = b.total ? "var(--ref)" : (b.v >= 0 ? "var(--pos)" : "var(--neg)");
-      el("rect", { x: x0, y: top, width: Math.max(2, x1 - x0), height: bh, rx: 3, fill, opacity: b.total ? 0.55 : 1 }, svg);
-      el("text", { x: x1 + 6, y: top + bh / 2 + 4, style: "font-size:13px;fill:var(--text);font-weight:600" }, svg)
+      el("rect", { x: x0, y: top, width: Math.max(2, x1 - x0), height: bh, fill, opacity: b.total ? 0.45 : 1 }, svg);
+      el("text", { x: x1 + 6, y: top + bh / 2 + 4, style: "font-size:16px;fill:var(--text);font-weight:700" }, svg)
         .textContent = b.total ? b.v.toFixed(1) : (b.v >= 0 ? "+" : "−") + Math.abs(b.v).toFixed(1);
       if (i < bars.length - 1) {
         const xn = x(b.b);
