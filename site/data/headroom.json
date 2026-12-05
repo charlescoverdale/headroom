@@ -1,0 +1,459 @@
+{
+  "generated": "2026-12-05T16:56:39Z",
+  "event": {
+    "vintage": "October 2026",
+    "publication": "2026-10-28",
+    "first_year": "2026-27",
+    "target_year": "2029-30",
+    "window_end": "2026-09-15",
+    "window_days": 5,
+    "official": 14.526715,
+    "official_headroom": 14.526715,
+    "reference": {
+      "gilt": 5.616966,
+      "short": 4.678341
+    }
+  },
+  "reckoner": {
+    "gilt": 8.664044,
+    "short": 6.176699,
+    "inflation": 9.737778
+  },
+  "latest": {
+    "date": "2026-12-03",
+    "headroom": 16.556163,
+    "change_1d": -0.120415,
+    "change_since": 2.029448,
+    "gilt_contrib": 1.769104,
+    "short_contrib": 0.260344,
+    "d_gilt_bp": -20.418911,
+    "d_short_bp": -4.214939,
+    "wipeout_bp": 111.558856,
+    "gilt_level": 5.412776,
+    "short_level": 4.636192
+  },
+  "backtest": {
+    "from": "March 2026",
+    "to": "October 2026",
+    "year": "2029-30",
+    "d_gilt_bp": 70.564705,
+    "d_short_bp": 91.868061,
+    "ours_gilt": 5.917268,
+    "ours_short": 5.341591,
+    "obr_gilt": 5,
+    "obr_short": 5.8,
+    "source": "OBR, Economic and fiscal outlook, October 2026, Table 5.8",
+    "ours_total": 11.258859,
+    "obr_total": 10.8
+  },
+  "series": [
+    {
+      "date": "2026-09-01",
+      "headroom": 16.37,
+      "gilt": 0.85,
+      "short": 0.99
+    },
+    {
+      "date": "2026-09-02",
+      "headroom": 16.25,
+      "gilt": 0.56,
+      "short": 1.16
+    },
+    {
+      "date": "2026-09-03",
+      "headroom": 17.5,
+      "gilt": 1.26,
+      "short": 1.71
+    },
+    {
+      "date": "2026-09-04",
+      "headroom": 17.6,
+      "gilt": 1.41,
+      "short": 1.66
+    },
+    {
+      "date": "2026-09-07",
+      "headroom": 16.95,
+      "gilt": 1.12,
+      "short": 1.3
+    },
+    {
+      "date": "2026-09-08",
+      "headroom": 17.11,
+      "gilt": 1.29,
+      "short": 1.29
+    },
+    {
+      "date": "2026-09-09",
+      "headroom": 15.77,
+      "gilt": 0.61,
+      "short": 0.63
+    },
+    {
+      "date": "2026-09-10",
+      "headroom": 14.17,
+      "gilt": -0.12,
+      "short": -0.24
+    },
+    {
+      "date": "2026-09-11",
+      "headroom": 14.58,
+      "gilt": -0.05,
+      "short": 0.1
+    },
+    {
+      "date": "2026-09-14",
+      "headroom": 14.2,
+      "gilt": -0.18,
+      "short": -0.14
+    },
+    {
+      "date": "2026-09-15",
+      "headroom": 13.92,
+      "gilt": -0.26,
+      "short": -0.35
+    },
+    {
+      "date": "2026-09-16",
+      "headroom": 15.39,
+      "gilt": 0.51,
+      "short": 0.35
+    },
+    {
+      "date": "2026-09-17",
+      "headroom": 16.48,
+      "gilt": 1.52,
+      "short": 0.44
+    },
+    {
+      "date": "2026-09-18",
+      "headroom": 15.87,
+      "gilt": 1.2,
+      "short": 0.15
+    },
+    {
+      "date": "2026-09-21",
+      "headroom": 16.97,
+      "gilt": 1.79,
+      "short": 0.65
+    },
+    {
+      "date": "2026-09-22",
+      "headroom": 16.62,
+      "gilt": 1.57,
+      "short": 0.53
+    },
+    {
+      "date": "2026-09-23",
+      "headroom": 14.87,
+      "gilt": 0.79,
+      "short": -0.45
+    },
+    {
+      "date": "2026-09-24",
+      "headroom": 14.55,
+      "gilt": 0.28,
+      "short": -0.26
+    },
+    {
+      "date": "2026-09-25",
+      "headroom": 14.46,
+      "gilt": 0.04,
+      "short": -0.1
+    },
+    {
+      "date": "2026-09-28",
+      "headroom": 13.8,
+      "gilt": -0.19,
+      "short": -0.54
+    },
+    {
+      "date": "2026-09-29",
+      "headroom": 13.95,
+      "gilt": -0.03,
+      "short": -0.55
+    },
+    {
+      "date": "2026-09-30",
+      "headroom": 13.73,
+      "gilt": -0.27,
+      "short": -0.52
+    },
+    {
+      "date": "2026-10-01",
+      "headroom": 13.93,
+      "gilt": -0.53,
+      "short": -0.07
+    },
+    {
+      "date": "2026-10-02",
+      "headroom": 14.66,
+      "gilt": 0.22,
+      "short": -0.09
+    },
+    {
+      "date": "2026-10-05",
+      "headroom": 13.75,
+      "gilt": -0.38,
+      "short": -0.4
+    },
+    {
+      "date": "2026-10-06",
+      "headroom": 14.37,
+      "gilt": 0.09,
+      "short": -0.24
+    },
+    {
+      "date": "2026-10-07",
+      "headroom": 13.56,
+      "gilt": -0.6,
+      "short": -0.37
+    },
+    {
+      "date": "2026-10-08",
+      "headroom": 13.3,
+      "gilt": -0.83,
+      "short": -0.39
+    },
+    {
+      "date": "2026-10-09",
+      "headroom": 13.43,
+      "gilt": -0.51,
+      "short": -0.59
+    },
+    {
+      "date": "2026-10-12",
+      "headroom": 13.48,
+      "gilt": -0.28,
+      "short": -0.76
+    },
+    {
+      "date": "2026-10-13",
+      "headroom": 13.6,
+      "gilt": -0.2,
+      "short": -0.73
+    },
+    {
+      "date": "2026-10-14",
+      "headroom": 14.11,
+      "gilt": -0.16,
+      "short": -0.26
+    },
+    {
+      "date": "2026-10-15",
+      "headroom": 14.91,
+      "gilt": 0.57,
+      "short": -0.19
+    },
+    {
+      "date": "2026-10-16",
+      "headroom": 14.69,
+      "gilt": 0.63,
+      "short": -0.47
+    },
+    {
+      "date": "2026-10-19",
+      "headroom": 13.78,
+      "gilt": 0.01,
+      "short": -0.75
+    },
+    {
+      "date": "2026-10-20",
+      "headroom": 14.11,
+      "gilt": 0.37,
+      "short": -0.79
+    },
+    {
+      "date": "2026-10-21",
+      "headroom": 14.77,
+      "gilt": 0.61,
+      "short": -0.36
+    },
+    {
+      "date": "2026-10-22",
+      "headroom": 15.62,
+      "gilt": 1.19,
+      "short": -0.1
+    },
+    {
+      "date": "2026-10-23",
+      "headroom": 14.93,
+      "gilt": 0.83,
+      "short": -0.43
+    },
+    {
+      "date": "2026-10-26",
+      "headroom": 15.14,
+      "gilt": 1.02,
+      "short": -0.41
+    },
+    {
+      "date": "2026-10-27",
+      "headroom": 15.15,
+      "gilt": 1.08,
+      "short": -0.45
+    },
+    {
+      "date": "2026-10-28",
+      "headroom": 15.33,
+      "gilt": 1.13,
+      "short": -0.32
+    },
+    {
+      "date": "2026-10-29",
+      "headroom": 15.91,
+      "gilt": 1.49,
+      "short": -0.11
+    },
+    {
+      "date": "2026-10-30",
+      "headroom": 15.92,
+      "gilt": 1.43,
+      "short": -0.04
+    },
+    {
+      "date": "2026-11-02",
+      "headroom": 17.29,
+      "gilt": 2.27,
+      "short": 0.5
+    },
+    {
+      "date": "2026-11-03",
+      "headroom": 16.49,
+      "gilt": 1.8,
+      "short": 0.16
+    },
+    {
+      "date": "2026-11-04",
+      "headroom": 18.07,
+      "gilt": 2.49,
+      "short": 1.06
+    },
+    {
+      "date": "2026-11-05",
+      "headroom": 18.31,
+      "gilt": 2.6,
+      "short": 1.19
+    },
+    {
+      "date": "2026-11-06",
+      "headroom": 18.09,
+      "gilt": 2.53,
+      "short": 1.03
+    },
+    {
+      "date": "2026-11-09",
+      "headroom": 18.22,
+      "gilt": 2.68,
+      "short": 1.01
+    },
+    {
+      "date": "2026-11-10",
+      "headroom": 17.12,
+      "gilt": 2.22,
+      "short": 0.37
+    },
+    {
+      "date": "2026-11-11",
+      "headroom": 16.91,
+      "gilt": 2.09,
+      "short": 0.3
+    },
+    {
+      "date": "2026-11-12",
+      "headroom": 15.85,
+      "gilt": 1.62,
+      "short": -0.29
+    },
+    {
+      "date": "2026-11-13",
+      "headroom": 15.08,
+      "gilt": 0.97,
+      "short": -0.42
+    },
+    {
+      "date": "2026-11-16",
+      "headroom": 14.8,
+      "gilt": 0.9,
+      "short": -0.62
+    },
+    {
+      "date": "2026-11-17",
+      "headroom": 14.48,
+      "gilt": 0.49,
+      "short": -0.54
+    },
+    {
+      "date": "2026-11-18",
+      "headroom": 15.78,
+      "gilt": 1.24,
+      "short": 0.01
+    },
+    {
+      "date": "2026-11-19",
+      "headroom": 15.43,
+      "gilt": 1.12,
+      "short": -0.22
+    },
+    {
+      "date": "2026-11-20",
+      "headroom": 16.64,
+      "gilt": 1.68,
+      "short": 0.43
+    },
+    {
+      "date": "2026-11-23",
+      "headroom": 17,
+      "gilt": 2.13,
+      "short": 0.35
+    },
+    {
+      "date": "2026-11-24",
+      "headroom": 17.23,
+      "gilt": 2.2,
+      "short": 0.51
+    },
+    {
+      "date": "2026-11-25",
+      "headroom": 18.26,
+      "gilt": 2.58,
+      "short": 1.16
+    },
+    {
+      "date": "2026-11-26",
+      "headroom": 18.13,
+      "gilt": 2.55,
+      "short": 1.05
+    },
+    {
+      "date": "2026-11-27",
+      "headroom": 17.74,
+      "gilt": 2.38,
+      "short": 0.83
+    },
+    {
+      "date": "2026-11-30",
+      "headroom": 17.62,
+      "gilt": 2.37,
+      "short": 0.72
+    },
+    {
+      "date": "2026-12-01",
+      "headroom": 16.35,
+      "gilt": 1.69,
+      "short": 0.13
+    },
+    {
+      "date": "2026-12-02",
+      "headroom": 16.68,
+      "gilt": 1.82,
+      "short": 0.33
+    },
+    {
+      "date": "2026-12-03",
+      "headroom": 16.56,
+      "gilt": 1.77,
+      "short": 0.26
+    }
+  ]
+}

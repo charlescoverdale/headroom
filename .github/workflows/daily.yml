@@ -1,0 +1,63 @@
+name: Daily build
+
+# BoE publishes the previous day's fitted curves around midday London time.
+# Two runs give a retry if the first one beats the publication.
+on:
+  schedule:
+    - cron: "0 13 * * 1-5"
+    - cron: "0 18 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::boe
+            any::obr
+            any::readxl
+            any::jsonlite
+            any::httr2
+
+      - name: Build data
+        run: Rscript R/build.R
+
+      - name: Commit data if changed
+        run: |
+          git config user.name "headroom-bot"
+          git config user.email "headroom-bot@users.noreply.github.com"
+          git add site/data
+          git diff --cached --quiet || git commit -m "Data: $(date -u +%F)"
+          git push
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
