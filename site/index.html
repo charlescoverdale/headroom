@@ -77,6 +77,15 @@
   .legend .f90::before { height: 12px; border: 0; background: var(--fan1); border-radius: 2px; }
   .legend .dot::before { width: 10px; height: 10px; border: 0; border-radius: 50%; background: var(--line); }
   .legend .dot2::before { width: 10px; height: 10px; border: 0; border-radius: 50%; background: var(--s2); }
+  .lede { font-size: 19px; line-height: 1.55; color: var(--text); margin: -14px 0 24px; max-width: 760px; }
+  .explain { border: 1px solid var(--rule); border-radius: 10px; padding: 14px 20px; margin: 0 0 20px; background: var(--surface-2); }
+  .explain[open] { padding-bottom: 20px; }
+  .explain summary { font-size: 16px; font-weight: 600; }
+  .explain h3 { font-size: 17px; margin: 22px 0 6px; }
+  .explain p { font-size: 16px; margin: 0 0 10px; }
+  .explain table { max-width: 720px; font-size: 15.5px; margin-top: 6px; }
+  .explain td:last-child { white-space: nowrap; }
+  .explain tr.total td { font-weight: 650; color: var(--navy); border-bottom: 0; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .mini h4 { margin: 0 0 2px; font-size: 14.5px; font-weight: 650; color: var(--navy); }
@@ -146,6 +155,8 @@
 <main>
   <p class="eyebrow">Stability rule · <span class="ty"></span></p>
   <h1>Fiscal headroom, marked to market</h1>
+  <p class="lede" id="lede">The government's main fiscal rule says that by <span class="ty"></span>, taxes must cover day-to-day spending, including interest on the national debt. The margin by which it is forecast to meet that rule is its "headroom". The official figure is updated only at each Budget, but interest rates move every day. This page updates it every working day for those moves.</p>
+
 
   <div class="panel">
     <p class="label">Rates-implied headroom against the stability rule</p>
@@ -153,6 +164,19 @@
     <p class="sub" id="sub">Loading…</p>
     <p class="asof" id="asof"></p>
   </div>
+
+  <details class="explain" id="explain">
+    <summary>New to this? How it works, in one minute</summary>
+    <h3>Why it matters</h3>
+    <p id="ex-why"></p>
+    <h3>Why it moves every day</h3>
+    <p id="ex-move"></p>
+    <h3>Today's figure, step by step</h3>
+    <table id="ex-table"><tbody></tbody></table>
+    <p id="ex-scale" style="margin-top:14px"></p>
+    <h3>What it leaves out</h3>
+    <p>Only interest rates move this figure. Growth, tax receipts and inflation stay as the OBR forecast them, and those often move headroom by more than rates do. Call it the "rates-implied" headroom, not "the OBR's" headroom. <a href="#method">Full method</a>.</p>
+  </details>
 
   <div class="tiles" id="tiles"></div>
 
@@ -301,7 +325,7 @@ d$latest$headroom</pre>
   const longDate = (s) => { const d = d8(s); return d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear(); };
   const shortDate = (s) => { const d = d8(s); return d.getUTCDate() + " " + MON[d.getUTCMonth()]; };
   const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
-  const words = (n) => ({ 5: "five", 10: "ten" }[n] || n);
+  const words = (n) => ({ 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten" }[n] || n);
 
   let D;
   try { D = await (await fetch("data/headroom.json", { cache: "no-cache" })).json(); }
@@ -330,6 +354,31 @@ d$latest$headroom</pre>
   $("asof").textContent = "Market data as at close " + longDate(L.date) +
     " (Bank of England fitted curves, published the next working day). Built " + longDate(D.generated.slice(0, 10)) +
     ". Method version " + D.method_version + ".";
+
+  // ---- Plain-English explainer --------------------------------------------
+  const Hs = D.history.filter((h) => h.headroom != null);
+  $("ex-why").textContent = "If headroom is below zero when the OBR next checks the rule, the Chancellor has to raise taxes, " +
+    "cut spending or miss the rule. It is a thin buffer that swings a lot: at the last " + words(Hs.length) + " forecasts the OBR put it at " +
+    "GBP " + Hs.map((h) => h.headroom.toFixed(1) + "bn").join(", ").replace(/, ([^,]*)$/, " and $1") + ".";
+  $("ex-move").textContent = "The OBR fixes interest rates at their level over a few days before each forecast (for the " + E.vintage +
+    " forecast, the " + words(E.window_days) + " working days to " + longDate(E.window_end) + "). Since then, gilt yields (what the government " +
+    "pays to borrow) and expected Bank Rate have kept moving. Higher rates mean more spent on debt interest and less headroom. " +
+    "The OBR publishes its own estimate of what a one percentage point rise costs, and this page applies it to today's rates.";
+  const moved = (bp) => (bp >= 0 ? "risen " : "fallen ") + Math.abs(bp).toFixed(0) + "bp";
+  const effect = (v) => (v >= 0 ? "adds " : "removes ") + "about GBP " + Math.abs(v).toFixed(1) + "bn";
+  const rows = [
+    ["The OBR's official headroom, " + E.vintage, bn(E.official_headroom)],
+    ["Gilt yields have " + moved(L.d_gilt_bp) + " since the window. At GBP " + K.gilt.toFixed(1) +
+      "bn per percentage point, that " + effect(L.gilt_contrib), sbn(L.gilt_contrib)],
+    ["Expected Bank Rate has " + moved(L.d_short_bp) + ". At GBP " + K.short.toFixed(1) +
+      "bn per percentage point, that " + effect(L.short_contrib), sbn(L.short_contrib)],
+  ];
+  $("ex-table").querySelector("tbody").innerHTML = rows.map(([a, b]) => `<tr><td class="l">${a}</td><td>${b}</td></tr>`).join("") +
+    `<tr class="total"><td class="l">Rates-implied headroom, ${longDate(L.date)}</td><td>${bn(L.headroom)}</td></tr>`;
+  $("ex-scale").textContent = "A basis point (bp) is a hundredth of a percentage point. Each 1bp rise across all rates costs about GBP " +
+    (L.per_bp_both * 1000).toFixed(0) + "m. A rise of about " + (L.wipeout_bp / 100).toFixed(1) +
+    " percentage points across all rates would wipe out the headroom altogether. Tested on " + words(B.stats.events) + " past fiscal events, this method matched the OBR's own figures " +
+    "with a correlation of " + B.stats.rates.corr.toFixed(2) + ".";
 
   const tiles = [
     ["Change since the OBR forecast", sbn(L.change_since), "rates since the " + shortDate(E.window_end) + " window"],

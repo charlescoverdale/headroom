@@ -13,6 +13,8 @@ Live at <https://charlescoverdale.github.io/headroom/>.
 3. **The problem.** The OBR builds its forecast on market interest rates from a short window before the Budget (for October 2026, the five working days to 15 September). The moment that window closes, rates keep moving. Higher rates mean the government pays more to borrow, which eats directly into the headroom. Lower rates add to it.
 4. **The fix.** The OBR publishes its own rule of thumb (the "ready reckoner") for how much debt interest changes when rates rise by one percentage point. This project takes today's rates from the Bank of England, measures how far they have moved since the OBR's window, and applies the OBR's own rule of thumb.
 
+**Why it matters.** If headroom is below zero when the OBR next checks the rule, the Chancellor has to raise taxes, cut spending or miss the rule. And it swings a lot: at the last five forecasts the OBR put it at GBP 9.9bn, 9.9bn, 22.0bn, 23.6bn and 14.5bn. A one percentage point rise in all interest rates costs about GBP 15bn a year by 2029-30, which is most of today's buffer.
+
 The result is a rough, transparent answer to the question commentators ask every time gilts sell off: *"is the Chancellor's headroom gone?"*
 
 ## A worked example
@@ -33,7 +35,7 @@ Two more numbers fall out of the same arithmetic:
 - **Each basis point costs about GBP 150m.** A 0.01 percentage point rise in all interest rates reduces headroom by roughly GBP 150m in 2029-30.
 - **The wipe-out point.** Rates would need to rise about 1.1 percentage points across the board (or about 1.9 points on gilts alone, taking the 10-year yield from 5.2% to about 7.1%) to erase the headroom entirely.
 
-These figures change daily; the live page always shows the latest.
+These figures change daily. The live page has the same step-by-step table, calculated from each day's data, under "New to this?".
 
 ## Key terms
 
